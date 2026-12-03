@@ -4,6 +4,9 @@ Onboarding flow for **Eventora**, a B2B event management platform (Event Manager
 
 Flow: **Role → About you → Setting up workspace (loading) → Workspace ready**
 
+**Live:** https://eventora-psi-one.vercel.app  
+**Figma:** https://www.figma.com/design/c61VN8TiQvcQZOYkdDXGfs
+
 ## Run locally
 
 ```bash
