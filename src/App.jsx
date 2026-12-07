@@ -91,7 +91,7 @@ export default function App() {
           setForm(profileToForm(profile, u.email));
           setScreen('dashboard');
         } else {
-          setForm({ ...EMPTY_FORM, email: u.email || '' });
+          setForm({ ...EMPTY_FORM, email: u.email || '', name: u.user_metadata?.full_name || u.user_metadata?.name || '' });
           setScreen('role');
         }
       }, 0);
