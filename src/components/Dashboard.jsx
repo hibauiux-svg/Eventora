@@ -50,6 +50,13 @@ const ATTENTION = [
     actions: [['Discuss with CEO', 'primary', 'Sent to Rahul (CEO) for discussion'], ['Open chat', 'secondary', 'Opening chat with Anjali…']] },
 ];
 
+const CheckIc = () => (
+  <svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M2.5 6.2l2.3 2.3 4.7-5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
+);
+const AlertIc = () => (
+  <svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><circle cx="6" cy="6" r="4.6" fill="none" stroke="currentColor" strokeWidth="1.2" /><path d="M6 3.6v2.8" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" /><circle cx="6" cy="8.3" r=".75" fill="currentColor" /></svg>
+);
+
 const FILTERS = [['all', 'All'], ['urgent', 'Urgent'], ['ceo', 'CEO'], ['help', 'Help requests']];
 const NAV = [
   ['Manage', [['📅', 'Events'], ['👥', 'Team'], ['📊', 'Reports & Analytics']]],
@@ -158,16 +165,17 @@ export default function Dashboard({ form, role }) {
         </section>
 
         <section className="d-card">
-          <div className="d-head"><h2>Upcoming Events</h2><a href="#" onClick={(e) => e.preventDefault()}>View all ›</a></div>
+          <div className="d-head"><h2>Upcoming Events</h2><a href="#" className="view-all" onClick={(e) => e.preventDefault()}>View all <span aria-hidden="true">▸</span></a></div>
           <div className="ev-grid">
             {EVENTS.map((ev) => (
               <article key={ev.id} className="ev">
-                <div className={`ev-cover ${ev.cover}`}><img src={ev.img} alt="" loading="lazy" /><em>In {ev.inDays} days</em></div>
+                <div className={`ev-cover ${ev.cover}`}><img src={ev.img} alt="" loading="lazy" /></div>
                 <div className="ev-body">
+                  <span className="ev-tab"><em>In {ev.inDays} days</em></span>
                   <h3>{ev.name}</h3>
                   <small>{ev.when}</small>
                   <div className="ev-checks">
-                    {ev.checks.map(([l, ok]) => <span key={l} className={ok ? 'ok' : 'no'}>{ok ? '✓' : '!'} {l}</span>)}
+                    {ev.checks.map(([l, ok]) => <span key={l} className={ok ? 'ok' : 'no'}>{ok ? <CheckIc /> : <AlertIc />}{l}</span>)}
                   </div>
                   <div className="ev-pct">{ev.progress}%</div>
                   <div className="ev-bar"><i style={{ width: `${ev.progress}%` }} /></div>
