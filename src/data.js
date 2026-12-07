@@ -23,6 +23,11 @@ export const COUNTRY_CODES = [
 ];
 
 export const LEFT_COPY = {
+  auth: {
+    badge: 'Free to start',
+    title: 'Welcome to Eventora 🎉',
+    body: 'Plan, coordinate and deliver every event from one workspace. Create your account to get started.',
+  },
   role: {
     badge: '2 quick steps',
     title: 'Welcome to Eventora 🎉',

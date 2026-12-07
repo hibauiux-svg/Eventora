@@ -65,7 +65,7 @@ const NAV = [
   ['Finance', [[WithdrawsIc, 'Withdraws'], [PaymentIc, 'Payment Confirmation']]],
 ];
 
-export default function Dashboard({ form, role }) {
+export default function Dashboard({ form, role, onLogout }) {
   const firstName = form.name.trim().split(/\s+/)[0] || 'Gopika';
   const [toast, setToast] = useState('');
   const timer = useRef();
@@ -162,6 +162,13 @@ export default function Dashboard({ form, role }) {
             <img className="dash-photo" src="/avatar.png" alt="" />
             <span><b>{firstName}</b><small>{role.title}</small></span>
           </div>
+          {onLogout && (
+            <button type="button" className="dash-bell dash-logout" aria-label="Log out" title="Log out" onClick={onLogout}>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 17l5-5-5-5M15 12H4" />
+              </svg>
+            </button>
+          )}
         </header>
 
         <section className="dash-hero">

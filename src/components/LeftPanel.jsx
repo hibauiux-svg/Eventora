@@ -173,6 +173,7 @@ function PaymentCard({ pos }) {
 
 // Two different cards on each screen, so the left side changes as you move through onboarding.
 const CARDS = {
+  auth: [[EnquiryCard, 'pos-a'], [PaymentCard, 'pos-b2']],
   role: [[LaunchCard, 'pos-a'], [TeamRolesCard, 'pos-b2']],
   details: [[EnquiryCard, 'pos-c'], [VendorCard, 'pos-d2']],
   loading: [[ChecklistCard, 'pos-a'], [FestCard, 'pos-d']],

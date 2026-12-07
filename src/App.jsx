@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { ROLES, EVENT_TYPES, DEMO_USER } from './data.js';
 import LeftPanel from './components/LeftPanel.jsx';
 import StepHeader from './components/StepHeader.jsx';
@@ -7,18 +7,24 @@ import DetailsStep from './components/DetailsStep.jsx';
 import LoadingStep from './components/LoadingStep.jsx';
 import ReadyStep from './components/ReadyStep.jsx';
 import Dashboard from './components/Dashboard.jsx';
+import AuthStep from './components/AuthStep.jsx';
+import { supabase, profileToForm, formToProfile } from './supabase.js';
 
+const EMPTY_FORM = { role: null, name: '', company: '', email: '', countryCode: '+91', phone: '', picked: [], other: '' };
 const SCREENS = ['role', 'details', 'loading', 'ready', 'dashboard'];
 
 // Optional URL params for reviewing a single screen:
 //   ?screen=details | loading | ready | dashboard    &frozen=1 keeps the loading screen still
 function readInitial() {
   const params = new URLSearchParams(window.location.search);
-  const screen = SCREENS.includes(params.get('screen')) ? params.get('screen') : 'role';
+  const review = SCREENS.includes(params.get('screen'));
+  // Real visitors go through login; ?screen=… previews skip it.
+  const screen = review ? params.get('screen') : supabase ? 'boot' : 'role';
   const frozen = params.get('frozen') === '1';
   const demo = screen === 'loading' || screen === 'ready' || screen === 'dashboard';
   return {
     screen,
+    review,
     frozen,
     form: {
       role: screen === 'role' ? null : 'manager',
@@ -60,12 +66,61 @@ export default function App() {
     return () => clearTimeout(t);
   }, [screen, progress, initial.frozen]);
 
-  const startSetup = () => {
+  // ----- Login / session -----
+  const [user, setUser] = useState(null);
+  const [saving, setSaving] = useState(false);
+  const [saveError, setSaveError] = useState('');
+  const handledUser = useRef(null);
+
+  useEffect(() => {
+    if (initial.review || !supabase) return undefined;
+    const { data } = supabase.auth.onAuthStateChange((_event, session) => {
+      const u = session?.user || null;
+      if (handledUser.current === (u?.id || 'none')) return; // ignore token refreshes etc.
+      handledUser.current = u?.id || 'none';
+      setUser(u);
+      if (!u) {
+        setForm(EMPTY_FORM);
+        setScreen('auth');
+        return;
+      }
+      // Run outside the auth callback (Supabase recommends not awaiting inside it).
+      setTimeout(async () => {
+        const { data: profile } = await supabase.from('profiles').select('*').eq('id', u.id).maybeSingle();
+        if (profile?.onboarding_completed) {
+          setForm(profileToForm(profile, u.email));
+          setScreen('dashboard');
+        } else {
+          setForm({ ...EMPTY_FORM, email: u.email || '' });
+          setScreen('role');
+        }
+      }, 0);
+    });
+    return () => data.subscription.unsubscribe();
+  }, [initial.review]);
+
+  const startSetup = async () => {
+    if (user && supabase) {
+      setSaving(true);
+      setSaveError('');
+      const { error } = await supabase.from('profiles').upsert({ id: user.id, ...formToProfile(form) });
+      setSaving(false);
+      if (error) {
+        setSaveError('Couldn’t save your details. Please check your internet and try again.');
+        return;
+      }
+    }
     setProgress(0);
     setScreen('loading');
   };
 
-  if (screen === 'dashboard') return <Dashboard form={form} role={role} />;
+  const logout = async () => {
+    if (supabase && user) await supabase.auth.signOut();
+    else setScreen('role');
+  };
+
+  if (screen === 'boot') return <div className="boot" aria-busy="true" />;
+  if (screen === 'dashboard') return <Dashboard form={form} role={role} onLogout={user ? logout : null} />;
 
   return (
     <div className="shell">
@@ -73,12 +128,15 @@ export default function App() {
 
       <main className="main">
         <div className="main-inner">
-          <StepHeader screen={screen} onBack={() => setScreen('role')} />
+          {screen !== 'auth' && <StepHeader screen={screen} onBack={() => setScreen('role')} />}
+          {screen === 'auth' && <AuthStep />}
 
           {screen === 'role' && (
             <RoleStep value={form.role} onChange={(id) => update({ role: id })} onContinue={() => setScreen('details')} />
           )}
-          {screen === 'details' && <DetailsStep form={form} update={update} onSubmit={startSetup} />}
+          {screen === 'details' && (
+            <DetailsStep form={form} update={update} onSubmit={startSetup} saving={saving} error={saveError} />
+          )}
           {screen === 'loading' && (
             <LoadingStep progress={progress} form={form} role={role} types={typesForSetup} />
           )}
