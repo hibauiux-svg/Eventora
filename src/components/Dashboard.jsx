@@ -1,6 +1,7 @@
 import { useMemo, useRef, useState } from 'react';
 import './dashboard.css';
 import { getFit } from '../fit.js';
+import { DashboardIc, EventsIc, TeamIc, ReportsIc, WithdrawsIc, PaymentIc, SearchIc, PlusIc, BellIc } from './DashIcons.jsx';
 
 const EVENTS = [
   { id: 'emma', name: 'Emma’s & Ben’s Wedding', when: 'Sat 12 Nov · 9:00 AM · Calicut', inDays: 3, progress: 90, cover: 'cover-gold', img: '/covers/emma.webp',
@@ -60,8 +61,8 @@ const AlertIc = () => (
 
 const FILTERS = [['all', 'All'], ['urgent', 'Urgent'], ['ceo', 'CEO'], ['help', 'Help requests']];
 const NAV = [
-  ['Manage', [['📅', 'Events'], ['👥', 'Team'], ['📊', 'Reports & Analytics']]],
-  ['Finance', [['💳', 'Withdraws'], ['✅', 'Payment Confirmation']]],
+  ['Manage', [[EventsIc, 'Events'], [TeamIc, 'Team'], [ReportsIc, 'Reports & Analytics']]],
+  ['Finance', [[WithdrawsIc, 'Withdraws'], [PaymentIc, 'Payment Confirmation']]],
 ];
 
 export default function Dashboard({ form, role }) {
@@ -135,13 +136,13 @@ export default function Dashboard({ form, role }) {
       <aside className="dash-side">
         <div className="dash-logo">Eventora</div>
         <nav>
-          <a href="#" className="dash-nav active" onClick={(e) => e.preventDefault()}><span>▦</span>Dashboard</a>
+          <a href="#" className="dash-nav active" onClick={(e) => e.preventDefault()}><DashboardIc />Dashboard</a>
           {NAV.map(([group, links]) => (
             <div key={group}>
               <div className="dash-group">{group}</div>
-              {links.map(([ic, label]) => (
+              {links.map(([Ic, label]) => (
                 <a key={label} href="#" className="dash-nav" onClick={(e) => { e.preventDefault(); say(`${label} is coming soon`); }}>
-                  <span aria-hidden="true">{ic}</span>{label}
+                  <Ic />{label}
                 </a>
               ))}
             </div>
@@ -152,13 +153,13 @@ export default function Dashboard({ form, role }) {
       <div className="dash-main">
         <header className="dash-top">
           <label className="dash-search">
-            <span aria-hidden="true">🔍</span>
-            <input placeholder="Search for events, progress, assignees…" aria-label="Search" />
+            <SearchIc />
+            <input placeholder="Search for events, Progress, Assignees……" aria-label="Search" />
           </label>
-          <button type="button" className="d-btn primary lg" onClick={() => say('New event form is coming soon')}>＋ New Event</button>
-          <button type="button" className="dash-bell" aria-label="Notifications">🔔<i /></button>
+          <button type="button" className="d-btn primary lg" onClick={() => say('New event form is coming soon')}><PlusIc />New Event</button>
+          <button type="button" className="dash-bell" aria-label="Notifications"><BellIc /></button>
           <div className="dash-me">
-            <span className="d-av tone-amber">{firstName.slice(0, 1)}</span>
+            <img className="dash-photo" src="/avatar.png" alt="" />
             <span><b>{firstName}</b><small>{role.title}</small></span>
           </div>
         </header>
