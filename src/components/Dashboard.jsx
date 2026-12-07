@@ -1,5 +1,6 @@
 import { useMemo, useRef, useState } from 'react';
 import './dashboard.css';
+import { getFit } from '../fit.js';
 
 const EVENTS = [
   { id: 'emma', name: 'Emma’s & Ben’s Wedding', when: 'Sat 12 Nov · 9:00 AM · Calicut', inDays: 3, progress: 90, cover: 'cover-gold', img: '/covers/emma.webp',
@@ -94,8 +95,11 @@ export default function Dashboard({ form, role }) {
   const [pos, setPos] = useState({});
   const togglePicker = (e, id) => {
     if (picker === id) { setPicker(null); return; }
-    const r = e.currentTarget.getBoundingClientRect();
-    const h = 340, below = window.innerHeight - r.bottom > h + 12;
+    // Rects are in screen pixels; the app may be zoomed to fit the window, so convert back.
+    const z = getFit();
+    const b = e.currentTarget.getBoundingClientRect();
+    const r = { top: b.top / z, bottom: b.bottom / z, right: b.right / z };
+    const h = 340, below = window.innerHeight / z - r.bottom > h + 12;
     setPos({ left: Math.max(12, r.right - 300), top: below ? r.bottom + 8 : Math.max(12, r.top - h - 8) });
     setPicker(id); setQuery('');
   };

@@ -54,7 +54,9 @@
 .ev-bar { height: 6px; border-radius: 6px; background: #f1f1f1; overflow: hidden; } .ev-bar i { display: block; height: 100%; background: #ef951f; border-radius: 6px; }
 .view-all span { font-size: 12px; margin-left: 6px; }
 
-.dash-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; flex: 1 0 330px; min-height: 0; }
+.dash-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; flex: 1 1 0; min-height: 260px; }
+html.fit .dash { height: 100%; }
+html.fit .dash-main { overflow: hidden; }
 .scroll { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding-right: 2px; }
 .filters { display: flex; gap: 8px; flex-wrap: wrap; }
 .filters button { border: 1px solid var(--border); background: #fff; color: #6b7280; border-radius: 20px; padding: 5px 12px; font-size: 12px; font-weight: 500; cursor: pointer; }
