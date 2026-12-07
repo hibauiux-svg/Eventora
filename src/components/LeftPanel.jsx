@@ -1,5 +1,6 @@
-import { LEFT_COPY, CARD_LAYOUT } from '../data.js';
+import { LEFT_COPY } from '../data.js';
 import { Check, Sparkle } from './Icons.jsx';
+import './leftcards.css';
 
 function LaunchCard({ pos }) {
   return (
@@ -84,10 +85,103 @@ function OffsiteCard({ pos }) {
   );
 }
 
+function Card({ pos, float, emoji, tint, title, sub, children }) {
+  return (
+    <div className={`illus-card ${float} ${pos}`}>
+      <div className="illus-head">
+        <span className={`illus-icon ${tint || ''}`}>{emoji}</span>
+        <div>
+          <div className="illus-title">{title}</div>
+          <div className="illus-sub">{sub}</div>
+        </div>
+      </div>
+      {children}
+    </div>
+  );
+}
+
+function TeamRolesCard({ pos }) {
+  const people = [
+    ['RK', 'Rahul', 'Owner', 'av-purple', 'pill-purple'],
+    ['GN', 'Gopika', 'Event manager', 'av-yellow', 'pill-amber'],
+    ['AK', 'Anjali', 'Team member', 'av-green', 'pill-green'],
+  ];
+  return (
+    <Card pos={pos} float="float-b" emoji="👥" tint="icon-purple" title="Your event team" sub="3 roles · 14 people">
+      <ul className="role-rows">
+        {people.map(([ini, name, role, av, pill]) => (
+          <li key={name}>
+            <span className={`av ${av}`}>{ini}</span>
+            <span className="rr-name">{name}</span>
+            <span className={`pill ${pill}`}>{role}</span>
+          </li>
+        ))}
+      </ul>
+    </Card>
+  );
+}
+
+function EnquiryCard({ pos }) {
+  return (
+    <Card pos={pos} float="float-a" emoji="📩" tint="icon-blue" title="New enquiry" sub="Priya · Wedding · 250 guests">
+      <div className="stat-boxes">
+        <div><small>Budget</small><b>₹4.5L</b></div>
+        <div><small>Date</small><b>18 Jan</b></div>
+      </div>
+      <div className="pills"><span className="pill pill-amber">⏱ Reply within 2 h</span></div>
+    </Card>
+  );
+}
+
+function VendorCard({ pos }) {
+  return (
+    <Card pos={pos} float="float-c" emoji="🎧" tint="icon-yellow" title="Sound & lights" sub="Vendor · Calicut">
+      <div className="pills">
+        <span className="pill pill-green">✓ Confirmed</span>
+        <span className="pill pill-purple">Day 1 & 2</span>
+      </div>
+      <div className="illus-row small"><span>Advance paid</span><strong>₹15,000</strong></div>
+    </Card>
+  );
+}
+
+function ChecklistCard({ pos }) {
+  return (
+    <Card pos={pos} float="float-a" emoji="📋" tint="icon-green" title="Wedding checklist" sub="Template added for you">
+      <div className="pills">
+        <span className="pill pill-green">✓ Venue</span>
+        <span className="pill pill-green">✓ Catering</span>
+        <span className="pill pill-grey">Decor</span>
+      </div>
+      <div className="illus-row small"><span>12 of 18 items</span><strong>66%</strong></div>
+      <div className="bar"><div className="bar-fill green" style={{ width: '66%' }} /></div>
+    </Card>
+  );
+}
+
+function PaymentCard({ pos }) {
+  return (
+    <Card pos={pos} float="float-b" emoji="💸" tint="icon-green" title="Payment received" sub="Emma & Ben · Advance">
+      <div className="illus-row">
+        <span className="amount">₹1,20,000</span>
+        <span className="pill pill-green">✓ Paid</span>
+      </div>
+      <div className="illus-sub mt-6">via UPI · Today, 10:24 AM</div>
+    </Card>
+  );
+}
+
+// Two different cards on each screen, so the left side changes as you move through onboarding.
+const CARDS = {
+  role: [[LaunchCard, 'pos-a'], [TeamRolesCard, 'pos-b2']],
+  details: [[EnquiryCard, 'pos-c'], [VendorCard, 'pos-d2']],
+  loading: [[ChecklistCard, 'pos-a'], [FestCard, 'pos-d']],
+  ready: [[OffsiteCard, 'pos-c'], [PaymentCard, 'pos-b2']],
+};
+
 export default function LeftPanel({ screen, role }) {
   const copy = LEFT_COPY[screen];
   const title = typeof copy.title === 'function' ? copy.title(role) : copy.title;
-  const layout = CARD_LAYOUT[screen];
 
   return (
     <aside className="left">
@@ -109,9 +203,9 @@ export default function LeftPanel({ screen, role }) {
         <span className="deco deco-pill-blue" />
         <span className="deco-badge deco-balloon">🎈</span>
         <span className="deco-badge deco-calendar">📅</span>
-        {layout.launch && <LaunchCard pos={layout.launch} />}
-        {layout.fest && <FestCard pos={layout.fest} />}
-        {layout.offsite && <OffsiteCard pos={layout.offsite} />}
+        {CARDS[screen].map(([CardView, pos]) => (
+          <CardView key={`${screen}-${pos}`} pos={pos} />
+        ))}
       </div>
 
       <p className="left-foot">Takes about a minute. You can change these later in settings.</p>
