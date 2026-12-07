@@ -1,0 +1,8 @@
+/* ---------- Login / sign up ---------- */
+.boot { height: 100vh; background: #f9f2e8; }
+html.fit .boot { height: 100%; }
+.auth { max-width: 480px; }
+.link-btn { border: 0; background: none; padding: 0; font: inherit; font-weight: 600; color: #080808; text-decoration: underline; cursor: pointer; }
+.auth-msg { margin-top: 16px; font-size: 14px; line-height: 1.45; padding: 10px 14px; border-radius: 10px; }
+.auth-msg.error { color: var(--error); background: #fdecec; }
+.auth-msg.ok { color: #15803d; background: #e6f7e9; }
