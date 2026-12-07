@@ -2,13 +2,13 @@ import { useMemo, useRef, useState } from 'react';
 import './dashboard.css';
 
 const EVENTS = [
-  { id: 'emma', name: 'Emma’s & Ben’s Wedding', when: 'Sat 12 Nov · 9:00 AM · Calicut', inDays: 3, progress: 90, cover: 'cover-gold', emoji: '💐',
+  { id: 'emma', name: 'Emma’s & Ben’s Wedding', when: 'Sat 12 Nov · 9:00 AM · Calicut', inDays: 3, progress: 90, cover: 'cover-gold', img: '/covers/emma.webp',
     checks: [['Venue', 1], ['Catering', 1], ['Decor', 1], ['Guests', 0]] },
-  { id: 'amala', name: 'Amala’s Birthday Party', when: 'Mon 14 Nov · 7:00 PM · Calicut', inDays: 5, progress: 45, cover: 'cover-blue', emoji: '🎈',
+  { id: 'amala', name: 'Amala’s Birthday Party', when: 'Mon 14 Nov · 7:00 PM · Calicut', inDays: 5, progress: 45, cover: 'cover-blue', img: '/covers/amala.webp',
     checks: [['Venue', 1], ['Catering', 1], ['Decor', 0], ['Guests', 0]] },
-  { id: 'tech', name: 'Tech innovation seminar', when: 'Sat 20 Nov · 10:00 AM · Calicut', inDays: 11, progress: 10, cover: 'cover-slate', emoji: '🎤',
+  { id: 'tech', name: 'Tech innovation seminar', when: 'Sat 20 Nov · 10:00 AM · Calicut', inDays: 11, progress: 10, cover: 'cover-slate', img: '/covers/tech.webp',
     checks: [['Venue', 1], ['Guests', 0], ['Decor', 0], ['Catering', 0]] },
-  { id: 'akash', name: 'Akash & Reena Wedding', when: 'Sun 4 Dec · 9:00 AM · Calicut', inDays: 15, progress: 0, cover: 'cover-sky', emoji: '💍',
+  { id: 'akash', name: 'Akash & Reena Wedding', when: 'Sun 4 Dec · 9:00 AM · Calicut', inDays: 15, progress: 0, cover: 'cover-sky', img: '/covers/akash.webp',
     checks: [['Venue', 1], ['Catering', 0], ['Decor', 0], ['Guests', 0]] },
 ];
 
@@ -162,7 +162,7 @@ export default function Dashboard({ form, role }) {
           <div className="ev-grid">
             {EVENTS.map((ev) => (
               <article key={ev.id} className="ev">
-                <div className={`ev-cover ${ev.cover}`}><span>{ev.emoji}</span><em>In {ev.inDays} days</em></div>
+                <div className={`ev-cover ${ev.cover}`}><img src={ev.img} alt="" loading="lazy" /><em>In {ev.inDays} days</em></div>
                 <div className="ev-body">
                   <h3>{ev.name}</h3>
                   <small>{ev.when}</small>
