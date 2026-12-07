@@ -1,0 +1,286 @@
+import { useMemo, useRef, useState } from 'react';
+import './dashboard.css';
+
+const EVENTS = [
+  { id: 'emma', name: 'Emma’s & Ben’s Wedding', when: 'Sat 12 Nov · 9:00 AM · Calicut', inDays: 3, progress: 90, cover: 'cover-gold', emoji: '💐',
+    checks: [['Venue', 1], ['Catering', 1], ['Decor', 1], ['Guests', 0]] },
+  { id: 'amala', name: 'Amala’s Birthday Party', when: 'Mon 14 Nov · 7:00 PM · Calicut', inDays: 5, progress: 45, cover: 'cover-blue', emoji: '🎈',
+    checks: [['Venue', 1], ['Catering', 1], ['Decor', 0], ['Guests', 0]] },
+  { id: 'tech', name: 'Tech innovation seminar', when: 'Sat 20 Nov · 10:00 AM · Calicut', inDays: 11, progress: 10, cover: 'cover-slate', emoji: '🎤',
+    checks: [['Venue', 1], ['Guests', 0], ['Decor', 0], ['Catering', 0]] },
+  { id: 'akash', name: 'Akash & Reena Wedding', when: 'Sun 4 Dec · 9:00 AM · Calicut', inDays: 15, progress: 0, cover: 'cover-sky', emoji: '💍',
+    checks: [['Venue', 1], ['Catering', 0], ['Decor', 0], ['Guests', 0]] },
+];
+
+const TEAM = [
+  { id: 'fz', ini: 'FZ', name: 'Fazil', area: 'Vendors', load: 0, tone: 'green' },
+  { id: 'sm', ini: 'SM', name: 'Sneha M.', area: 'Logistics', load: 2, tone: 'blue' },
+  { id: 'ak', ini: 'AK', name: 'Anjali K.', area: 'Decor', load: 4, tone: 'amber' },
+  { id: 'rn', ini: 'RN', name: 'Rohit N.', area: 'Guests', load: 6, tone: 'red' },
+];
+
+const TASKS = {
+  emma: [
+    { id: 1, icon: '🔊', tone: 'red', name: 'Book replacement sound vendor', meta: 'Vendors · Due today', urgent: true, who: null },
+    { id: 2, icon: '🌸', tone: 'amber', name: 'Finalise stage decor layout', meta: 'Decor · Due 10 Nov', who: 'ak' },
+    { id: 3, icon: '🍽️', tone: 'green', name: 'Confirm menu tasting with caterer', meta: 'Catering · Due 10 Nov', who: null },
+    { id: 4, icon: '📋', tone: 'purple', name: 'Follow up guest RSVPs (120 pending)', meta: 'Guests · Due 11 Nov', who: null },
+    { id: 5, icon: '🚐', tone: 'blue', name: 'Arrange guest transport from airport', meta: 'Logistics · Due 11 Nov', who: 'sm' },
+  ],
+  amala: [
+    { id: 6, icon: '🎂', tone: 'amber', name: 'Order 3-tier cake', meta: 'Catering · Due 12 Nov', who: null },
+    { id: 7, icon: '🎈', tone: 'blue', name: 'Balloon arch set-up', meta: 'Decor · Due 14 Nov', who: 'ak' },
+  ],
+  tech: [
+    { id: 8, icon: '📽️', tone: 'purple', name: 'Book projector and LED wall', meta: 'Vendors · Due 15 Nov', who: null },
+    { id: 9, icon: '🪪', tone: 'green', name: 'Print speaker badges', meta: 'Guests · Due 18 Nov', who: null },
+  ],
+  akash: [{ id: 10, icon: '🏖️', tone: 'blue', name: 'Shortlist beach venues', meta: 'Venue · Due 20 Nov', who: null }],
+};
+
+const ATTENTION = [
+  { id: 'a1', kind: 'urgent', tags: [['Urgent', 'solid-red'], ['CEO notified', 'outline-red']], time: '20 min ago',
+    title: 'Sound vendor cancelled', meta: 'Emma’s & Ben’s Wedding · Sat 12 Nov · 9:00 AM · Calicut',
+    actions: [['Find replacement', 'primary', 'Opening vendor directory…']] },
+  { id: 'a2', kind: 'ceo', tags: [['Message from CEO', 'purple']], time: '1 h ago', from: ['RK', 'Rahul Krishnan · CEO', 'purple'],
+    body: '“Please share the final budget for Amala’s party before Friday. Client wants to add 40 guests.”',
+    meta: 'Amala’s Birthday Party · Mon 14 Nov', actions: [['Reply', 'primary', 'reply'], ['Mark done', 'secondary', 'done']] },
+  { id: 'a3', kind: 'help', tags: [['Help requested', 'amber'], ['Needs CEO approval', 'outline-amber']], time: '2 h ago', from: ['AK', 'Anjali K. · Decor lead', 'amber'],
+    title: 'Extra stage needed – budget goes over by ₹45,000', meta: 'Tech innovation seminar · Sat 20 Nov',
+    actions: [['Discuss with CEO', 'primary', 'Sent to Rahul (CEO) for discussion'], ['Open chat', 'secondary', 'Opening chat with Anjali…']] },
+];
+
+const FILTERS = [['all', 'All'], ['urgent', 'Urgent'], ['ceo', 'CEO'], ['help', 'Help requests']];
+const NAV = [
+  ['Manage', [['📅', 'Events'], ['👥', 'Team'], ['📊', 'Reports & Analytics']]],
+  ['Finance', [['💳', 'Withdraws'], ['✅', 'Payment Confirmation']]],
+];
+
+export default function Dashboard({ form, role }) {
+  const firstName = form.name.trim().split(/\s+/)[0] || 'Gopika';
+  const [toast, setToast] = useState('');
+  const timer = useRef();
+  const say = (msg) => { setToast(msg); clearTimeout(timer.current); timer.current = setTimeout(() => setToast(''), 2600); };
+
+  // ----- Needs your attention -----
+  const [items, setItems] = useState(ATTENTION);
+  const [filter, setFilter] = useState('all');
+  const [replyFor, setReplyFor] = useState(null);
+  const [reply, setReply] = useState('');
+  const visible = items.filter((i) => filter === 'all' || i.kind === filter);
+  const act = (item, what) => {
+    if (what === 'reply') { setReplyFor(item.id); return; }
+    if (what === 'done') { setItems((l) => l.filter((x) => x.id !== item.id)); say('Marked as done'); return; }
+    say(what);
+  };
+  const sendReply = (item) => {
+    if (!reply.trim()) return;
+    setItems((l) => l.filter((x) => x.id !== item.id));
+    setReplyFor(null); setReply('');
+    say('Reply sent to Rahul (CEO)');
+  };
+
+  // ----- Assign work -----
+  const [eventId, setEventId] = useState('emma');
+  const [tasks, setTasks] = useState(TASKS);
+  const [picker, setPicker] = useState(null);
+  const [pos, setPos] = useState({});
+  const togglePicker = (e, id) => {
+    if (picker === id) { setPicker(null); return; }
+    const r = e.currentTarget.getBoundingClientRect();
+    const h = 340, below = window.innerHeight - r.bottom > h + 12;
+    setPos({ left: Math.max(12, r.right - 300), top: below ? r.bottom + 8 : Math.max(12, r.top - h - 8) });
+    setPicker(id); setQuery('');
+  };
+  const [query, setQuery] = useState('');
+  const [notify, setNotify] = useState(true);
+  const [adding, setAdding] = useState(false);
+  const [newTask, setNewTask] = useState('');
+  const list = tasks[eventId];
+  const open = list.filter((t) => !t.who).length;
+  const load = useMemo(() => {
+    const extra = {};
+    Object.values(tasks).flat().forEach((t) => { if (t.who) extra[t.who] = (extra[t.who] || 0) + 1; });
+    const base = Object.values(TASKS).flat().reduce((m, t) => (t.who ? { ...m, [t.who]: (m[t.who] || 0) + 1 } : m), {});
+    return Object.fromEntries(TEAM.map((p) => [p.id, p.load + (extra[p.id] || 0) - (base[p.id] || 0)]));
+  }, [tasks]);
+  const people = TEAM.filter((p) => p.name.toLowerCase().includes(query.toLowerCase())).sort((a, b) => load[a.id] - load[b.id]);
+  const assign = (taskId, person) => {
+    setTasks((all) => ({ ...all, [eventId]: all[eventId].map((t) => (t.id === taskId ? { ...t, who: person.id } : t)) }));
+    setPicker(null); setQuery('');
+    say(`Assigned to ${person.name}${notify ? ' · WhatsApp sent' : ''}`);
+  };
+  const addTask = (e) => {
+    e.preventDefault();
+    if (!newTask.trim()) return;
+    const t = { id: Date.now(), icon: '📝', tone: 'purple', name: newTask.trim(), meta: 'New task · No due date', who: null };
+    setTasks((all) => ({ ...all, [eventId]: [t, ...all[eventId]] }));
+    setNewTask(''); setAdding(false);
+    say('Task added – now pick someone to assign it to');
+  };
+
+  return (
+    <div className="dash">
+      <aside className="dash-side">
+        <div className="dash-logo">Eventora</div>
+        <nav>
+          <a href="#" className="dash-nav active" onClick={(e) => e.preventDefault()}><span>▦</span>Dashboard</a>
+          {NAV.map(([group, links]) => (
+            <div key={group}>
+              <div className="dash-group">{group}</div>
+              {links.map(([ic, label]) => (
+                <a key={label} href="#" className="dash-nav" onClick={(e) => { e.preventDefault(); say(`${label} is coming soon`); }}>
+                  <span aria-hidden="true">{ic}</span>{label}
+                </a>
+              ))}
+            </div>
+          ))}
+        </nav>
+      </aside>
+
+      <div className="dash-main">
+        <header className="dash-top">
+          <label className="dash-search">
+            <span aria-hidden="true">🔍</span>
+            <input placeholder="Search for events, progress, assignees…" aria-label="Search" />
+          </label>
+          <button type="button" className="d-btn primary lg" onClick={() => say('New event form is coming soon')}>＋ New Event</button>
+          <button type="button" className="dash-bell" aria-label="Notifications">🔔<i /></button>
+          <div className="dash-me">
+            <span className="d-av tone-amber">{firstName.slice(0, 1)}</span>
+            <span><b>{firstName}</b><small>{role.title}</small></span>
+          </div>
+        </header>
+
+        <section className="dash-hero">
+          <h1>Welcome back, {firstName} 👋</h1>
+          <p>You have 3 pending proposals and 1 new enquiry today</p>
+        </section>
+
+        <section className="d-card">
+          <div className="d-head"><h2>Upcoming Events</h2><a href="#" onClick={(e) => e.preventDefault()}>View all ›</a></div>
+          <div className="ev-grid">
+            {EVENTS.map((ev) => (
+              <article key={ev.id} className="ev">
+                <div className={`ev-cover ${ev.cover}`}><span>{ev.emoji}</span><em>In {ev.inDays} days</em></div>
+                <div className="ev-body">
+                  <h3>{ev.name}</h3>
+                  <small>{ev.when}</small>
+                  <div className="ev-checks">
+                    {ev.checks.map(([l, ok]) => <span key={l} className={ok ? 'ok' : 'no'}>{ok ? '✓' : '!'} {l}</span>)}
+                  </div>
+                  <div className="ev-pct">{ev.progress}%</div>
+                  <div className="ev-bar"><i style={{ width: `${ev.progress}%` }} /></div>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <div className="dash-row">
+          <section className="d-card col">
+            <div className="d-head">
+              <h2>Needs your attention <span className="count">{items.length}</span></h2>
+              <a href="#" onClick={(e) => e.preventDefault()}>View all</a>
+            </div>
+            <div className="filters">
+              {FILTERS.map(([id, label]) => {
+                const n = id === 'all' ? items.length : items.filter((i) => i.kind === id).length;
+                return <button key={id} type="button" className={filter === id ? 'on' : ''} onClick={() => setFilter(id)}>{label} {n}</button>;
+              })}
+            </div>
+            <div className="scroll">
+              {visible.length === 0 && <p className="empty">🎉 Nothing needs you here right now.</p>}
+              {visible.map((it) => (
+                <article key={it.id} className={`att ${it.kind === 'urgent' ? 'urgent' : ''}`}>
+                  <div className="att-top">
+                    {it.tags.map(([t, c]) => <span key={t} className={`tag ${c}`}>{t}</span>)}
+                    <span className={`time ${it.kind === 'urgent' ? 'red' : ''}`}>{it.time}</span>
+                  </div>
+                  <div className="att-row">
+                    <div className="att-text">
+                      {it.from && <div className="from"><span className={`d-av sm tone-${it.from[2]}`}>{it.from[0]}</span>{it.from[1]}</div>}
+                      {it.title && <h3>{it.title}</h3>}
+                      {it.body && <p>{it.body}</p>}
+                      <small>{it.meta}</small>
+                    </div>
+                    <div className="att-actions">
+                      {it.actions.map(([label, kind, what]) => (
+                        <button key={label} type="button" className={`d-btn ${kind}`} onClick={() => act(it, what)}>{label}</button>
+                      ))}
+                    </div>
+                  </div>
+                  {replyFor === it.id && (
+                    <div className="reply">
+                      <textarea autoFocus rows={2} placeholder="Write a reply to Rahul…" value={reply} onChange={(e) => setReply(e.target.value)} />
+                      <div>
+                        <button type="button" className="d-btn secondary" onClick={() => setReplyFor(null)}>Cancel</button>
+                        <button type="button" className="d-btn primary" disabled={!reply.trim()} onClick={() => sendReply(it)}>Send</button>
+                      </div>
+                    </div>
+                  )}
+                </article>
+              ))}
+            </div>
+          </section>
+
+          <section className="d-card col">
+            <div className="d-head">
+              <div>
+                <h2>Assign work</h2>
+                <small className={open ? 'red' : 'green'}>{open ? `${open} task${open > 1 ? 's' : ''} need an owner` : 'Everyone has work assigned ✓'}</small>
+              </div>
+              <select className="ev-select" value={eventId} onChange={(e) => { setEventId(e.target.value); setPicker(null); }} aria-label="Event">
+                {EVENTS.map((ev) => <option key={ev.id} value={ev.id}>{ev.name}</option>)}
+              </select>
+            </div>
+            {adding && (
+              <form className="add-row" onSubmit={addTask}>
+                <input autoFocus placeholder="What needs to be done?" value={newTask} onChange={(e) => setNewTask(e.target.value)} />
+                <button type="submit" className="d-btn primary" disabled={!newTask.trim()}>Add</button>
+              </form>
+            )}
+            {picker && <div className="picker-backdrop" onClick={() => setPicker(null)} />}
+            <div className="scroll tasks" onScroll={() => setPicker(null)}>
+              {list.map((t) => {
+                const who = TEAM.find((p) => p.id === t.who);
+                return (
+                  <div key={t.id} className="task">
+                    <span className={`task-ic tone-${t.tone}`}>{t.icon}</span>
+                    <span className="task-text"><b>{t.name}</b><small className={t.urgent && !who ? 'red' : ''}>{t.meta}</small></span>
+                    <span className="task-who">
+                      {who ? (
+                        <button type="button" className="who" onClick={(e) => togglePicker(e, t.id)} title="Change assignee">
+                          <span className={`d-av sm tone-${who.tone}`}>{who.ini}</span>{who.name}
+                        </button>
+                      ) : (
+                        <button type="button" className={`assign ${picker === t.id ? 'on' : ''}`} onClick={(e) => togglePicker(e, t.id)}>＋ Assign</button>
+                      )}
+                      {picker === t.id && (
+                        <div className="picker" role="dialog" aria-label="Choose assignee" style={pos}>
+                          <b>Assign “{t.name}”</b>
+                          <small>Suggested: people with free time first</small>
+                          <input autoFocus placeholder="Search team member…" value={query} onChange={(e) => setQuery(e.target.value)} />
+                          {people.map((p, i) => (
+                            <button key={p.id} type="button" className={`person ${i === 0 && !query ? 'best' : ''}`} onClick={() => assign(t.id, p)}>
+                              <span className={`d-av tone-${p.tone}`}>{p.ini}</span>
+                              <span className="p-text"><b>{p.name}</b><small className={load[p.id] >= 6 ? 'red' : ''}>{load[p.id] === 0 ? 'Free' : `${load[p.id]} tasks`} · {load[p.id] >= 6 ? 'Busy' : p.area}</small></span>
+                              {i === 0 && !query && <span className="best-tag">Best match</span>}
+                            </button>
+                          ))}
+                          <label className="notify"><input type="checkbox" checked={notify} onChange={(e) => setNotify(e.target.checked)} /> Notify on WhatsApp</label>
+                        </div>
+                      )}
+                    </span>
+                  </div>
+                );
+              })}
+            </div>
+            <button type="button" className="d-btn primary block" onClick={() => setAdding((a) => !a)}>{adding ? 'Cancel' : '＋ Add a task & assign'}</button>
+          </section>
+        </div>
+      </div>
+      {toast && <div className="toast" role="status">{toast}</div>}
+    </div>
+  );
+}

@@ -6,16 +6,17 @@ import RoleStep from './components/RoleStep.jsx';
 import DetailsStep from './components/DetailsStep.jsx';
 import LoadingStep from './components/LoadingStep.jsx';
 import ReadyStep from './components/ReadyStep.jsx';
+import Dashboard from './components/Dashboard.jsx';
 
-const SCREENS = ['role', 'details', 'loading', 'ready'];
+const SCREENS = ['role', 'details', 'loading', 'ready', 'dashboard'];
 
 // Optional URL params for reviewing a single screen:
-//   ?screen=details | loading | ready    &frozen=1 keeps the loading screen still
+//   ?screen=details | loading | ready | dashboard    &frozen=1 keeps the loading screen still
 function readInitial() {
   const params = new URLSearchParams(window.location.search);
   const screen = SCREENS.includes(params.get('screen')) ? params.get('screen') : 'role';
   const frozen = params.get('frozen') === '1';
-  const demo = screen === 'loading' || screen === 'ready';
+  const demo = screen === 'loading' || screen === 'ready' || screen === 'dashboard';
   return {
     screen,
     frozen,
@@ -29,7 +30,7 @@ function readInitial() {
       picked: demo ? DEMO_USER.picked : [],
       other: '',
     },
-    progress: screen === 'ready' ? 100 : screen === 'loading' && frozen ? 55 : 0,
+    progress: screen === 'ready' || screen === 'dashboard' ? 100 : screen === 'loading' && frozen ? 55 : 0,
   };
 }
 
@@ -64,6 +65,8 @@ export default function App() {
     setScreen('loading');
   };
 
+  if (screen === 'dashboard') return <Dashboard form={form} role={role} />;
+
   return (
     <div className="shell">
       <LeftPanel screen={screen} role={role} />
@@ -79,7 +82,9 @@ export default function App() {
           {screen === 'loading' && (
             <LoadingStep progress={progress} form={form} role={role} types={typesForSetup} />
           )}
-          {screen === 'ready' && <ReadyStep form={form} role={role} types={typesForSetup} />}
+          {screen === 'ready' && (
+            <ReadyStep form={form} role={role} types={typesForSetup} onDashboard={() => setScreen('dashboard')} />
+          )}
         </div>
       </main>
     </div>

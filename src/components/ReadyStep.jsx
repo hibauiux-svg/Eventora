@@ -6,7 +6,7 @@ const NEXT_STEPS = [
   { emoji: '🏪', tint: 'tint-green', title: 'Add your vendors', sub: 'Keep caterers, decor and sound teams in one directory' },
 ];
 
-export default function ReadyStep({ form, role, types }) {
+export default function ReadyStep({ form, role, types, onDashboard }) {
   const company = form.company.trim() || 'your company';
   const firstName = form.name.trim().split(/\s+/)[0] || 'there';
 
@@ -52,7 +52,7 @@ export default function ReadyStep({ form, role, types }) {
       </div>
 
       <div className="step-actions end">
-        <button type="button" className="btn-primary">
+        <button type="button" className="btn-primary" onClick={onDashboard}>
           Go to dashboard
           <ArrowRight />
         </button>
