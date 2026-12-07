@@ -194,7 +194,7 @@ export default function Dashboard({ form, role }) {
               {visible.map((it) => (
                 <article key={it.id} className={`att ${it.kind === 'urgent' ? 'urgent' : ''}`}>
                   <div className="att-top">
-                    {it.tags.map(([t, c]) => <span key={t} className={`tag ${c}`}>{t}</span>)}
+                    {it.tags.map(([t, c]) => <span key={t} className={`att-tag ${c}`}>{t}</span>)}
                     <span className={`time ${it.kind === 'urgent' ? 'red' : ''}`}>{it.time}</span>
                   </div>
                   <div className="att-row">
