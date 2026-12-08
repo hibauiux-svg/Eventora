@@ -58,7 +58,7 @@ html.fit .main { overflow: hidden; }
 }
 
 .left {
-  flex: 0 0 clamp(420px, 36%, 620px);
+  flex: 0 0 clamp(420px, 37.2%, 620px);
   min-height: 0;
   border-radius: 28px;
   background: linear-gradient(180deg, #ffc49c 0%, #fcddb0 45%, #fbf0c8 100%);
@@ -169,6 +169,7 @@ html.fit .main { overflow: hidden; }
   font-size: 10px; font-weight: 600; display: flex; align-items: center; justify-content: center;
 }
 .av + .av { margin-left: -6px; }
+.av-photo { object-fit: cover; background: #f2ece4; flex-shrink: 0; }
 .av-purple { background: #ede7ff; color: var(--purple-text); }
 .av-green { background: var(--green-soft); color: var(--green-text); }
 .av-yellow { background: #fff1c9; color: #8a6100; }

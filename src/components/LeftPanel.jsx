@@ -14,9 +14,9 @@ function LaunchCard({ pos }) {
       </div>
       <div className="illus-row">
         <div className="avatars">
-          <span className="av av-purple">AK</span>
-          <span className="av av-green">RJ</span>
-          <span className="av av-yellow">SM</span>
+          <img className="av av-photo" src="/avatars/launch1.jpg" alt="" />
+          <img className="av av-photo" src="/avatars/launch2.jpg" alt="" />
+          <img className="av av-photo" src="/avatars/launch3.jpg" alt="" />
         </div>
         <span className="illus-sub">+12</span>
       </div>
@@ -102,16 +102,16 @@ function Card({ pos, float, emoji, tint, title, sub, children }) {
 
 function TeamRolesCard({ pos }) {
   const people = [
-    ['RK', 'Rahul', 'Owner', 'av-purple', 'pill-purple'],
-    ['GN', 'Gopika', 'Event manager', 'av-yellow', 'pill-amber'],
-    ['AK', 'Anjali', 'Team member', 'av-green', 'pill-green'],
+    ['/avatars/rahul.jpg', 'Rahul', 'Owner', 'pill-purple'],
+    ['/avatars/gopika.jpg', 'Gopika', 'Event manager', 'pill-amber'],
+    ['/avatars/anjali.jpg', 'Anjali', 'Team member', 'pill-green'],
   ];
   return (
     <Card pos={pos} float="float-b" emoji="👥" tint="icon-purple" title="Your event team" sub="3 roles · 14 people">
       <ul className="role-rows">
-        {people.map(([ini, name, role, av, pill]) => (
+        {people.map(([photo, name, role, pill]) => (
           <li key={name}>
-            <span className={`av ${av}`}>{ini}</span>
+            <img className="av av-photo" src={photo} alt="" />
             <span className="rr-name">{name}</span>
             <span className={`pill ${pill}`}>{role}</span>
           </li>

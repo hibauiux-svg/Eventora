@@ -161,14 +161,14 @@ export default function DetailsStep({ form, update, onSubmit, saving = false, er
 
       {error && <p className="auth-msg error" role="alert">{error}</p>}
 
-      <div className="step-actions" style={{ justifyContent: 'flex-start', gap: 20 }}>
-        <button type="submit" className="btn-primary" disabled={!canSubmit || saving}>
-          {saving ? 'Saving…' : <>Create my workspace <span aria-hidden="true">🎉</span></>}
-        </button>
+      <div className="step-actions">
         <span className="hint with-icon">
           <Lock />
           {canSubmit ? 'Only used to set up your workspace' : 'Fill in the required fields to continue'}
         </span>
+        <button type="submit" className="btn-primary" disabled={!canSubmit || saving}>
+          {saving ? 'Saving…' : <>Create my workspace <span aria-hidden="true">🎉</span></>}
+        </button>
       </div>
     </form>
   );
