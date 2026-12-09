@@ -1,5 +1,6 @@
 import { useMemo, useRef, useState } from 'react';
 import './dashboard.css';
+import { Emoji, EmojiText } from './Emoji.jsx';
 import { getFit } from '../fit.js';
 import { DashboardIc, EventsIc, TeamIc, ReportsIc, WithdrawsIc, PaymentIc, SearchIc, PlusIc, BellIc } from './DashIcons.jsx';
 
@@ -177,7 +178,7 @@ export default function Dashboard({ form, role, onLogout }) {
         </header>
 
         <section className="dash-hero">
-          <h1>Welcome back, {firstName} 👋</h1>
+          <h1><EmojiText text={`Welcome back, ${firstName} 👋`} /></h1>
           <p>You have 3 pending proposals and 1 new enquiry today</p>
         </section>
 
@@ -215,7 +216,7 @@ export default function Dashboard({ form, role, onLogout }) {
               })}
             </div>
             <div className="scroll">
-              {visible.length === 0 && <p className="empty">🎉 Nothing needs you here right now.</p>}
+              {visible.length === 0 && <p className="empty"><Emoji e="🎉" /> Nothing needs you here right now.</p>}
               {visible.map((it) => (
                 <article key={it.id} className={`att ${it.kind === 'urgent' ? 'urgent' : ''}`}>
                   <div className="att-top">
@@ -271,7 +272,7 @@ export default function Dashboard({ form, role, onLogout }) {
                 const who = TEAM.find((p) => p.id === t.who);
                 return (
                   <div key={t.id} className="task">
-                    <span className={`task-ic tone-${t.tone}`}>{t.icon}</span>
+                    <span className={`task-ic tone-${t.tone}`}><Emoji e={t.icon} size={20} /></span>
                     <span className="task-text"><b>{t.name}</b><small className={t.urgent && !who ? 'red' : ''}>{t.meta}</small></span>
                     <span className="task-who">
                       {who ? (

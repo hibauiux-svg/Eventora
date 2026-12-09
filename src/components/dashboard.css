@@ -135,3 +135,5 @@ html.fit .dash-main { overflow: hidden; }
   .dash-hero { padding: 18px 20px; } .dash-hero h1 { font-size: 22px; }
   .att-row { flex-direction: column; align-items: stretch; } .att-actions { flex-basis: auto; }
 }
+.dash-hero h1 .emoji { margin-left: 6px; }
+.empty .emoji { margin-right: 4px; }
