@@ -1,4 +1,5 @@
 import { ArrowRight, ChevronRight } from './Icons.jsx';
+import { Emoji } from './Emoji.jsx';
 
 const NEXT_STEPS = [
   { emoji: '📋', tint: 'tint-yellow', title: 'Add your first enquiry', sub: 'Capture client requirements with a ready checklist' },
@@ -12,7 +13,7 @@ export default function ReadyStep({ form, role, types, onDashboard }) {
 
   return (
     <section className="step fade">
-      <span className="hero-icon tint-green">🎉</span>
+      <span className="hero-icon tint-green"><Emoji e="🎉" size={36} /></span>
       <h2>You’re all set, {firstName}!</h2>
       <p className="lead">The {company} workspace is ready. Here’s what we set up for you.</p>
 
@@ -20,7 +21,7 @@ export default function ReadyStep({ form, role, types, onDashboard }) {
         <div className="summary-col">
           <span className="summary-label">Your role</span>
           <span className="summary-value">
-            {role.emoji} {role.title}
+            <Emoji e={role.emoji} size={22} /> {role.title}
           </span>
         </div>
         <div className="summary-col">
@@ -28,7 +29,7 @@ export default function ReadyStep({ form, role, types, onDashboard }) {
           <span className="tag-list">
             {types.map((t) => (
               <span key={t.id} className="tag">
-                {t.emoji} {t.label}
+                <Emoji e={t.emoji} size={15} /> {t.label}
               </span>
             ))}
           </span>
@@ -40,7 +41,7 @@ export default function ReadyStep({ form, role, types, onDashboard }) {
         {NEXT_STEPS.map((n) => (
           <a key={n.title} href="#" className="next-item" onClick={(e) => e.preventDefault()}>
             <span className={`next-icon ${n.tint}`} aria-hidden="true">
-              {n.emoji}
+              <Emoji e={n.emoji} size={26} />
             </span>
             <span className="next-text">
               <span className="next-title">{n.title}</span>

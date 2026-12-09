@@ -1,3 +1,4 @@
+import { Emoji } from './Emoji.jsx';
 import { useState } from 'react';
 import { EVENT_TYPES, COUNTRY_CODES } from '../data.js';
 import { Check, Lock } from './Icons.jsx';
@@ -29,7 +30,7 @@ export default function DetailsStep({ form, update, onSubmit, saving = false, er
 
   return (
     <form className="step fade" onSubmit={submit} noValidate>
-      <span className="hero-icon">✍️</span>
+      <span className="hero-icon"><Emoji e="✍️" size={36} /></span>
       <h2>Tell us about you</h2>
       <p className="lead">We’ll use this to set up your event workspace.</p>
 
@@ -138,7 +139,7 @@ export default function DetailsStep({ form, update, onSubmit, saving = false, er
                 aria-pressed={on}
                 onClick={() => toggleType(t.id)}
               >
-                <span aria-hidden="true">{t.emoji}</span>
+                <Emoji e={t.emoji} size={18} />
                 {t.label}
                 {on && <Check size={16} width={2.5} />}
               </button>
@@ -161,13 +162,13 @@ export default function DetailsStep({ form, update, onSubmit, saving = false, er
 
       {error && <p className="auth-msg error" role="alert">{error}</p>}
 
-      <div className="step-actions">
+      <div className="step-actions mt-form">
         <span className="hint with-icon">
           <Lock />
           {canSubmit ? 'Only used to set up your workspace' : 'Fill in the required fields to continue'}
         </span>
         <button type="submit" className="btn-primary" disabled={!canSubmit || saving}>
-          {saving ? 'Saving…' : <>Create my workspace <span aria-hidden="true">🎉</span></>}
+          {saving ? 'Saving…' : 'Create my workspace'}
         </button>
       </div>
     </form>

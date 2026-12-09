@@ -17,7 +17,7 @@ const EVENTS = [
 const TEAM = [
   { id: 'fz', ini: 'FZ', name: 'Fazil', area: 'Vendors', load: 0, tone: 'green' },
   { id: 'sm', ini: 'SM', name: 'Sneha M.', area: 'Logistics', load: 2, tone: 'blue' },
-  { id: 'ak', ini: 'AK', name: 'Anjali K.', area: 'Decor', load: 4, tone: 'amber' },
+  { id: 'ak', ini: 'AK', name: 'Anjali K.', area: 'Decor', load: 4, tone: 'amber', photo: '/avatars/anjali.jpg' },
   { id: 'rn', ini: 'RN', name: 'Rohit N.', area: 'Guests', load: 6, tone: 'red' },
 ];
 
@@ -60,6 +60,11 @@ const AlertIc = () => (
 );
 
 const FILTERS = [['all', 'All'], ['urgent', 'Urgent'], ['ceo', 'CEO'], ['help', 'Help requests']];
+function Av({ p, sm }) {
+  const cls = `d-av${sm ? ' sm' : ''} tone-${p.tone}`;
+  return p.photo ? <img className={`${cls} d-av-photo`} src={p.photo} alt="" /> : <span className={cls}>{p.ini}</span>;
+}
+
 const NAV = [
   ['Manage', [[EventsIc, 'Events'], [TeamIc, 'Team'], [ReportsIc, 'Reports & Analytics']]],
   ['Finance', [[WithdrawsIc, 'Withdraws'], [PaymentIc, 'Payment Confirmation']]],
@@ -219,7 +224,7 @@ export default function Dashboard({ form, role, onLogout }) {
                   </div>
                   <div className="att-row">
                     <div className="att-text">
-                      {it.from && <div className="from"><span className={`d-av sm tone-${it.from[2]}`}>{it.from[0]}</span>{it.from[1]}</div>}
+                      {it.from && <div className="from">{it.from[0] === 'AK' ? <Av p={TEAM.find((m) => m.id === 'ak')} sm /> : <span className={`d-av sm tone-${it.from[2]}`}>{it.from[0]}</span>}{it.from[1]}</div>}
                       {it.title && <h3>{it.title}</h3>}
                       {it.body && <p>{it.body}</p>}
                       <small>{it.meta}</small>
@@ -271,7 +276,7 @@ export default function Dashboard({ form, role, onLogout }) {
                     <span className="task-who">
                       {who ? (
                         <button type="button" className="who" onClick={(e) => togglePicker(e, t.id)} title="Change assignee">
-                          <span className={`d-av sm tone-${who.tone}`}>{who.ini}</span>{who.name}
+                          <Av p={who} sm />{who.name}
                         </button>
                       ) : (
                         <button type="button" className={`assign ${picker === t.id ? 'on' : ''}`} onClick={(e) => togglePicker(e, t.id)}>＋ Assign</button>
@@ -283,7 +288,7 @@ export default function Dashboard({ form, role, onLogout }) {
                           <input autoFocus placeholder="Search team member…" value={query} onChange={(e) => setQuery(e.target.value)} />
                           {people.map((p, i) => (
                             <button key={p.id} type="button" className={`person ${i === 0 && !query ? 'best' : ''}`} onClick={() => assign(t.id, p)}>
-                              <span className={`d-av tone-${p.tone}`}>{p.ini}</span>
+                              <Av p={p} />
                               <span className="p-text"><b>{p.name}</b><small className={load[p.id] >= 6 ? 'red' : ''}>{load[p.id] === 0 ? 'Free' : `${load[p.id]} tasks`} · {load[p.id] >= 6 ? 'Busy' : p.area}</small></span>
                               {i === 0 && !query && <span className="best-tag">Best match</span>}
                             </button>

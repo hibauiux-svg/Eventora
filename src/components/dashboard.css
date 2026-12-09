@@ -9,7 +9,7 @@
 .dash-nav svg { color: #080808; flex-shrink: 0; }
 .dash-nav:hover { background: rgba(255, 255, 255, .5); }
 .dash-nav.active { background: #fff; color: #080808; font-size: 14px; font-weight: 600; justify-content: center; height: 45px; margin: 0 5px 28px; gap: 10px; }
-.dash-group { font-weight: 700; font-size: 16px; letter-spacing: .03em; text-transform: uppercase; color: #080808; margin: 18px 0 6px; }
+.dash-group { font-weight: 600; font-size: 12px; line-height: 16px; letter-spacing: .08em; text-transform: uppercase; color: #080808; margin: 18px 0 6px; }
 
 .dash-main { flex: 1; min-width: 0; overflow-y: auto; padding: 0 28px 20px; display: flex; flex-direction: column; gap: 16px; }
 .dash-top { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 16px; padding: 20px 28px; margin: 0 -28px; background: #fff; border-bottom: 1px solid var(--soft-line); }
@@ -115,6 +115,7 @@ html.fit .dash-main { overflow: hidden; }
 
 .d-av { width: 30px; height: 30px; border-radius: 50%; display: inline-grid; place-items: center; font-size: 11px; font-weight: 600; flex-shrink: 0; }
 .d-av.sm { width: 22px; height: 22px; font-size: 9px; }
+.d-av-photo { object-fit: cover; background: #f2ece4; }
 .dash-me .d-av { width: 44px; height: 44px; font-size: 17px; }
 .tone-green { background: #dcfce7; color: #15803d; } .tone-blue { background: #e0ecff; color: #1d4ed8; }
 .tone-amber { background: #fef3c7; color: #b45309; } .tone-red { background: #f7e4e4; color: var(--red); }

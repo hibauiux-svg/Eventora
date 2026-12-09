@@ -1,3 +1,4 @@
+import { Emoji } from './Emoji.jsx';
 import { useState } from 'react';
 import { supabase } from '../supabase.js';
 import './auth.css';
@@ -85,7 +86,7 @@ export default function AuthStep() {
 
   return (
     <form className="step fade auth" onSubmit={submit} noValidate>
-      <span className="hero-icon">{isSignup ? '🎉' : '👋'}</span>
+      <span className="hero-icon"><Emoji e={isSignup ? '🎉' : '👋'} size={36} /></span>
       <h2>{isSignup ? 'Create your account' : 'Welcome back'}</h2>
       <p className="lead">
         {isSignup ? 'Start managing your events in a few minutes.' : 'Log in to continue to your workspace.'}

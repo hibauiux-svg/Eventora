@@ -1,12 +1,13 @@
 import { LEFT_COPY } from '../data.js';
 import { Check, Sparkle } from './Icons.jsx';
+import { Emoji, EmojiText } from './Emoji.jsx';
 import './leftcards.css';
 
 function LaunchCard({ pos }) {
   return (
     <div className={`illus-card float-a ${pos}`}>
       <div className="illus-head">
-        <span className="illus-icon">🚀</span>
+        <span className="illus-icon"><Emoji e="🚀" size={26} /></span>
         <div>
           <div className="illus-title">Product launch</div>
           <div className="illus-sub">Thu, 14 Mar · 320 guests</div>
@@ -35,7 +36,7 @@ function FestCard({ pos }) {
   return (
     <div className={`illus-card float-b ${pos}`}>
       <div className="illus-head">
-        <span className="illus-icon">🎤</span>
+        <span className="illus-icon"><Emoji e="🎤" size={26} /></span>
         <div>
           <div className="illus-title">Summer music fest</div>
           <div className="illus-sub">3 stages · 48 vendors</div>
@@ -61,7 +62,7 @@ function OffsiteCard({ pos }) {
   return (
     <div className={`illus-card float-c ${pos}`}>
       <div className="illus-head">
-        <span className="illus-icon">🏝️</span>
+        <span className="illus-icon"><Emoji e="🏝️" size={26} /></span>
         <div>
           <div className="illus-title">Team offsite</div>
           <div className="illus-sub">Goa · 3 days</div>
@@ -89,7 +90,7 @@ function Card({ pos, float, emoji, tint, title, sub, children }) {
   return (
     <div className={`illus-card ${float} ${pos}`}>
       <div className="illus-head">
-        <span className={`illus-icon ${tint || ''}`}>{emoji}</span>
+        <span className={`illus-icon ${tint || ''}`}><Emoji e={emoji} size={26} /></span>
         <div>
           <div className="illus-title">{title}</div>
           <div className="illus-sub">{sub}</div>
@@ -128,7 +129,7 @@ function EnquiryCard({ pos }) {
         <div><small>Budget</small><b>₹4.5L</b></div>
         <div><small>Date</small><b>18 Jan</b></div>
       </div>
-      <div className="pills"><span className="pill pill-amber">⏱ Reply within 2 h</span></div>
+      <div className="pills"><span className="pill pill-amber"><Emoji e="⏱" size={14} /> Reply within 2 h</span></div>
     </Card>
   );
 }
@@ -188,12 +189,12 @@ export default function LeftPanel({ screen, role }) {
     <aside className="left">
       <div className="logo">Eventora</div>
 
-      <div className="left-copy fade" key={screen}>
+      <div className={`left-copy fade ${screen === 'details' ? 'tight' : ''}`} key={screen}>
         <span className="badge">
           <Sparkle />
           {copy.badge}
         </span>
-        <h1>{title}</h1>
+        <h1><EmojiText text={title} /></h1>
         <p>{copy.body}</p>
       </div>
 
@@ -202,8 +203,8 @@ export default function LeftPanel({ screen, role }) {
         <span className="deco deco-pill-orange" />
         <span className="deco deco-dot-green" />
         <span className="deco deco-pill-blue" />
-        <span className="deco-badge deco-balloon">🎈</span>
-        <span className="deco-badge deco-calendar">📅</span>
+        <span className="deco-badge deco-balloon"><Emoji e="🎈" size={31} /></span>
+        <span className="deco-badge deco-calendar"><Emoji e="📅" size={31} /></span>
         {CARDS[screen].map(([CardView, pos]) => (
           <CardView key={`${screen}-${pos}`} pos={pos} />
         ))}
