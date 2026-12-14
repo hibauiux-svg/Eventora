@@ -5,7 +5,7 @@
 .illus-icon.icon-blue { background: #e6eeff; }
 .illus-icon.icon-yellow { background: #fff1c9; }
 .illus-icon.icon-green { background: #dff5e8; }
-.pill-amber { background: var(--orange-soft); color: var(--orange-text); }
+.pill-amber { background: var(--brand-soft); color: var(--brand-text); }
 .pill-grey { background: #f1f1f1; color: var(--muted); }
 .bar-fill.green { background: var(--green); }
 .role-rows { list-style: none; padding: 0; margin: 14px 0 0; display: flex; flex-direction: column; gap: 8px; }
