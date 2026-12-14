@@ -15,6 +15,7 @@ const SCREENS = ['role', 'details', 'loading', 'ready', 'dashboard'];
 
 // Optional URL params for reviewing a single screen:
 //   ?screen=details | loading | ready | dashboard    &frozen=1 keeps the loading screen still
+//   ?screen=dashboard&page=events | event | enquiries | team | vendors | reports | withdraws | payments | settings
 function readInitial() {
   const params = new URLSearchParams(window.location.search);
   const review = SCREENS.includes(params.get('screen'));
@@ -120,7 +121,13 @@ export default function App() {
   };
 
   if (screen === 'boot') return <div className="boot" aria-busy="true" />;
-  if (screen === 'dashboard') return <Dashboard form={form} role={role} onLogout={user ? logout : null} />;
+  const saveProfile = async (patch) => {
+    const next = { ...form, ...patch };
+    setForm(next);
+    if (user && supabase) await supabase.from('profiles').upsert({ id: user.id, ...formToProfile(next) });
+  };
+
+  if (screen === 'dashboard') return <Dashboard form={form} role={role} onLogout={user ? logout : null} onProfile={saveProfile} />;
 
   return (
     <div className="shell">

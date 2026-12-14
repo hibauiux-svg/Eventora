@@ -2,7 +2,14 @@ import { useMemo, useRef, useState } from 'react';
 import './dashboard.css';
 import { Emoji, EmojiText } from './Emoji.jsx';
 import { getFit } from '../fit.js';
-import { DashboardIc, EventsIc, TeamIc, ReportsIc, WithdrawsIc, PaymentIc, SearchIc, PlusIc, BellIc } from './DashIcons.jsx';
+import { DashboardIc, EventsIc, TeamIc, ReportsIc, WithdrawsIc, PaymentIc, SearchIc, PlusIc, BellIc, EnquiriesIc, VendorsIc } from './DashIcons.jsx';
+import './pages/pages.css';
+import { EventsPage, EventDetailsPage, NewEventModal } from './pages/Events.jsx';
+import EnquiriesPage from './pages/Enquiries.jsx';
+import { TeamPage, VendorsPage, ReportsPage } from './pages/Manage.jsx';
+import { WithdrawsPage, PaymentsPage } from './pages/Finance.jsx';
+import { SettingsPage, NotificationsPanel } from './pages/Settings.jsx';
+import { ALL_EVENTS, ENQUIRIES, MEMBERS, VENDORS, PAYMENTS, WITHDRAWALS, NOTIFICATIONS } from '../appData.js';
 
 const EVENTS = [
   { id: 'emma', name: 'Emma’s & Ben’s Wedding', when: 'Sat 12 Nov · 9:00 AM · Calicut', inDays: 3, progress: 90, cover: 'cover-gold', img: '/covers/emma.webp',
@@ -67,15 +74,51 @@ function Av({ p, sm }) {
 }
 
 const NAV = [
-  ['Manage', [[EventsIc, 'Events'], [TeamIc, 'Team'], [ReportsIc, 'Reports & Analytics']]],
-  ['Finance', [[WithdrawsIc, 'Withdraws'], [PaymentIc, 'Payment Confirmation']]],
+  ['Manage', [['events', EventsIc, 'Events'], ['enquiries', EnquiriesIc, 'Enquiries'], ['team', TeamIc, 'Team'], ['vendors', VendorsIc, 'Vendors'], ['reports', ReportsIc, 'Reports & Analytics']]],
+  ['Finance', [['withdraws', WithdrawsIc, 'Withdraws'], ['payments', PaymentIc, 'Payment Confirmation']]],
 ];
+const PAGES = ['dashboard', 'events', 'event', 'enquiries', 'team', 'vendors', 'reports', 'withdraws', 'payments', 'settings'];
 
-export default function Dashboard({ form, role, onLogout }) {
+function initialPage() {
+  const p = new URLSearchParams(window.location.search).get('page');
+  return PAGES.includes(p) ? { id: p, event: 'emma' } : { id: 'dashboard' };
+}
+
+export default function Dashboard({ form, role, onLogout, onProfile }) {
   const firstName = form.name.trim().split(/\s+/)[0] || 'Gopika';
   const [toast, setToast] = useState('');
   const timer = useRef();
   const say = (msg) => { setToast(msg); clearTimeout(timer.current); timer.current = setTimeout(() => setToast(''), 2600); };
+
+  // ----- Pages & shared data -----
+  const [page, setPage] = useState(initialPage);
+  const mainRef = useRef();
+  const go = (id, opts = {}) => { setPage({ id, ...opts }); setNotifOpen(false); if (mainRef.current) mainRef.current.scrollTop = 0; };
+  const [events, setEvents] = useState(ALL_EVENTS);
+  const [enquiries, setEnquiries] = useState(ENQUIRIES);
+  const [members, setMembers] = useState(MEMBERS);
+  const [vendors, setVendors] = useState(VENDORS);
+  const [payments, setPayments] = useState(PAYMENTS);
+  const [withdrawals, setWithdrawals] = useState(WITHDRAWALS);
+  const [balance, setBalance] = useState(342500);
+  const [notifs, setNotifs] = useState(NOTIFICATIONS);
+  const [notifOpen, setNotifOpen] = useState(false);
+  const [newOpen, setNewOpen] = useState(false);
+  const unread = notifs.filter((n) => n.unread).length;
+  const openEvent = (id) => go('event', { event: id });
+  const createEvent = (ev) => { setEvents((l) => [ev, ...l]); setNewOpen(false); say(`${ev.name} created with a ready checklist`); openEvent(ev.id); };
+  const convertEnquiry = (q) => {
+    const ev = { id: 'e' + Date.now(), name: `${q.name.split(' ')[0]}’s ${q.type}`, type: q.type, emoji: q.emoji, date: q.date.replace(/ 20\d\d$/, ''), time: '10:00 AM', place: q.place, guests: q.guests, budget: q.budget, owner: firstName, progress: 0, status: 'upcoming', inDays: 30 };
+    setEvents((l) => [ev, ...l]);
+    say(`Event created for ${q.name} · find it in Events`);
+  };
+  const notifAction = (a) => {
+    if (a === 'approve') { say('Budget approved · Rahul notified'); return; }
+    if (a.startsWith('event:')) { openEvent(a.slice(6)); return; }
+    if (a === 'vendors') { go('vendors', { cat: 'sound' }); return; }
+    go(a);
+  };
+  const activeNav = page.id === 'event' ? 'events' : page.id;
 
   // ----- Needs your attention -----
   const [items, setItems] = useState(ATTENTION);
@@ -86,6 +129,7 @@ export default function Dashboard({ form, role, onLogout }) {
   const act = (item, what) => {
     if (what === 'reply') { setReplyFor(item.id); return; }
     if (what === 'done') { setItems((l) => l.filter((x) => x.id !== item.id)); say('Marked as done'); return; }
+    if (what.startsWith('Opening vendor')) { go('vendors', { cat: 'sound' }); return; }
     say(what);
   };
   const sendReply = (item) => {
@@ -142,32 +186,32 @@ export default function Dashboard({ form, role, onLogout }) {
       <aside className="dash-side">
         <div className="dash-logo">Eventora</div>
         <nav>
-          <a href="#" className="dash-nav active" onClick={(e) => e.preventDefault()}><DashboardIc />Dashboard</a>
+          <button type="button" className={`dash-nav top${activeNav === 'dashboard' ? ' active' : ''}`} aria-current={activeNav === 'dashboard' ? 'page' : undefined} onClick={() => go('dashboard')}><DashboardIc />Dashboard</button>
           {NAV.map(([group, links]) => (
             <div key={group}>
               <div className="dash-group">{group}</div>
-              {links.map(([Ic, label]) => (
-                <a key={label} href="#" className="dash-nav" onClick={(e) => { e.preventDefault(); say(`${label} is coming soon`); }}>
+              {links.map(([id, Ic, label]) => (
+                <button key={id} type="button" className={`dash-nav${activeNav === id ? ' active' : ''}`} aria-current={activeNav === id ? 'page' : undefined} onClick={() => go(id)}>
                   <Ic />{label}
-                </a>
+                </button>
               ))}
             </div>
           ))}
         </nav>
       </aside>
 
-      <div className="dash-main">
+      <div ref={mainRef} className={`dash-main${page.id === 'dashboard' ? '' : page.id === 'enquiries' ? ' fill' : ' scrolls'}`}>
         <header className="dash-top">
           <label className="dash-search">
             <SearchIc />
             <input placeholder="Search for events, Progress, Assignees……" aria-label="Search" />
           </label>
-          <button type="button" className="d-btn primary lg" onClick={() => say('New event form is coming soon')}><PlusIc />New Event</button>
-          <button type="button" className="dash-bell" aria-label="Notifications"><BellIc /></button>
-          <div className="dash-me">
+          <button type="button" className="d-btn primary lg" onClick={() => setNewOpen(true)}><PlusIc />New Event</button>
+          <button type="button" className={`dash-bell${notifOpen ? ' on' : ''}`} aria-label={`Notifications${unread ? `, ${unread} unread` : ''}`} aria-expanded={notifOpen} onClick={() => setNotifOpen((o) => !o)}><BellIc />{unread > 0 && <i />}</button>
+          <button type="button" className="dash-me" title="Settings" onClick={() => go('settings')}>
             <img className="dash-photo" src="/avatar.png" alt="" />
             <span><b>{firstName}</b><small>{role.title}</small></span>
-          </div>
+          </button>
           {onLogout && (
             <button type="button" className="dash-bell dash-logout" aria-label="Log out" title="Log out" onClick={onLogout}>
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -177,16 +221,27 @@ export default function Dashboard({ form, role, onLogout }) {
           )}
         </header>
 
+        {page.id === 'events' && <EventsPage events={events} onOpen={openEvent} say={say} />}
+        {page.id === 'event' && (() => { const ev = events.find((e) => e.id === page.event) || events[0]; return <EventDetailsPage key={ev.id} ev={ev} back={() => go('events')} go={go} say={say} />; })()}
+        {page.id === 'enquiries' && <EnquiriesPage enquiries={enquiries} setEnquiries={setEnquiries} onConvert={convertEnquiry} say={say} />}
+        {page.id === 'team' && <TeamPage members={members} setMembers={setMembers} say={say} />}
+        {page.id === 'vendors' && <VendorsPage key={page.cat || 'all'} vendors={vendors} setVendors={setVendors} events={events} initialCat={page.cat} say={say} />}
+        {page.id === 'reports' && <ReportsPage vendors={vendors} say={say} />}
+        {page.id === 'withdraws' && <WithdrawsPage balance={balance} setBalance={setBalance} withdrawals={withdrawals} setWithdrawals={setWithdrawals} say={say} />}
+        {page.id === 'payments' && <PaymentsPage payments={payments} setPayments={setPayments} setBalance={setBalance} say={say} />}
+        {page.id === 'settings' && <SettingsPage form={form} role={role} onSave={onProfile || (() => {})} say={say} />}
+
+        {page.id === 'dashboard' && <>
         <section className="dash-hero">
           <h1><EmojiText text={`Welcome back, ${firstName} 👋`} /></h1>
           <p>You have 3 pending proposals and 1 new enquiry today</p>
         </section>
 
         <section className="d-card">
-          <div className="d-head"><h2>Upcoming Events</h2><a href="#" className="view-all" onClick={(e) => e.preventDefault()}>View all <span aria-hidden="true">▸</span></a></div>
+          <div className="d-head"><h2>Upcoming Events</h2><a href="#" className="view-all" onClick={(e) => { e.preventDefault(); go('events'); }}>View all <span aria-hidden="true">▸</span></a></div>
           <div className="ev-grid">
             {EVENTS.map((ev) => (
-              <article key={ev.id} className="ev">
+              <article key={ev.id} className="ev click" onClick={() => openEvent(ev.id)}>
                 <div className={`ev-cover ${ev.cover}`}><img src={ev.img} alt="" loading="lazy" /></div>
                 <div className="ev-body">
                   <span className="ev-tab"><em>In {ev.inDays} days</em></span>
@@ -305,7 +360,10 @@ export default function Dashboard({ form, role, onLogout }) {
             <button type="button" className="d-btn primary block" onClick={() => setAdding((a) => !a)}>{adding ? 'Cancel' : '＋ Add a task & assign'}</button>
           </section>
         </div>
+        </>}
       </div>
+      {notifOpen && <NotificationsPanel items={notifs} setItems={setNotifs} onClose={() => setNotifOpen(false)} onAction={notifAction} />}
+      {newOpen && <NewEventModal onClose={() => setNewOpen(false)} onCreate={createEvent} />}
       {toast && <div className="toast" role="status">{toast}</div>}
     </div>
   );
