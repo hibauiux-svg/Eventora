@@ -88,7 +88,7 @@ html.fit .main { overflow: hidden; }
 }
 .main-inner {
   width: 100%;
-  max-width: 820px;
+  max-width: 640px; /* one shared column width for every onboarding step */
   margin: 0 auto;
   display: flex;
   flex-direction: column;
@@ -97,7 +97,7 @@ html.fit .main { overflow: hidden; }
 
 /* ---------- Left panel ---------- */
 .logo {
-  text-align: center;
+  text-align: left;
   font-family: 'Kaushan Script', cursive;
   font-size: 44px;
   line-height: 1;
@@ -294,9 +294,9 @@ html.fit .main { overflow: hidden; }
 
 .types { border: 0; padding: 0; margin: 24px 0 0; }
 .types legend { padding: 0; font-size: 15px; line-height: 22px; font-weight: 600; }
-.chips { display: flex; flex-wrap: wrap; gap: 12px 4px; margin-top: 16px; }
+.chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
 .chip {
-  display: inline-flex; align-items: center; gap: 8px; height: 46px; padding: 0 20px;
+  display: inline-flex; align-items: center; gap: 8px; height: 42px; padding: 0 16px;
   border-radius: 999px; background: #fff; border: 1.5px solid #e1e3e8;
   font-size: 15px; font-weight: 500; cursor: pointer;
   transition: border-color 0.15s, background 0.15s;
@@ -314,7 +314,7 @@ html.fit .main { overflow: hidden; }
 .ring-fill { fill: none; stroke: var(--brand); stroke-width: 10; stroke-linecap: round; transition: stroke-dashoffset 0.1s linear; }
 .ring-label { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 28px; line-height: 36px; font-weight: 700; letter-spacing: -0.42px; }
 
-.setup-list { list-style: none; margin: 40px 0 0; padding: 0; max-width: 620px; display: flex; flex-direction: column; gap: 12px; }
+.setup-list { list-style: none; margin: 40px 0 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
 .setup-item {
   display: flex; align-items: center; gap: 16px; padding: 16px 20px;
   border-radius: var(--radius-md); background: #fff; border: 1.5px solid var(--line);
