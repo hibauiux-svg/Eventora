@@ -96,7 +96,7 @@ export function EventDetailsPage({ ev, back, go, say }) {
   const toggle = (id) => setTasks((l) => l.map((t) => (t.id === id ? { ...t, done: !t.done } : t)));
   const add = (e) => { e.preventDefault(); if (!adding.trim()) return; setTasks((l) => [...l, { id: Date.now(), name: adding.trim(), who: 'Gopika', done: false, due: 'No date' }]); setAdding(''); say('Task added'); };
   const record = () => { const n = Number(amount.replace(/[^\d]/g, '')); if (!n) return; setPaid((p) => p + n); setPayOpen(false); setAmount(''); say(`${inr(n)} recorded – sent to Payment confirmation`); };
-  const tone = ['#0b3fd9', '#1a6bff', '#3d86f5', '#7aa9ff', '#bfd4ff'];
+  const tone = ['#130f26', '#8b6cf0', '#6b5a86', '#b3a1f5', '#d9cffa'];
 
   return (
     <div className="pg">

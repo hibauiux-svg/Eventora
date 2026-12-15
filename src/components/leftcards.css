@@ -2,7 +2,7 @@
 .pos-b2 { right: 0; top: 215px; transform: rotate(4deg); }
 .pos-d2 { right: 0; top: 205px; transform: rotate(-3deg); }
 .illus-icon.icon-purple { background: #ede7ff; }
-.illus-icon.icon-blue { background: #e6eeff; }
+.illus-icon.icon-blue { background: #efebfd; }
 .illus-icon.icon-yellow { background: #fff1c9; }
 .illus-icon.icon-green { background: #dff5e8; }
 .pill-amber { background: var(--brand-soft); color: var(--brand-text); }

@@ -110,7 +110,7 @@ export const NOTIFICATIONS = [
 ];
 
 export const REVENUE = [['Jan', 3.2], ['Feb', 4.1], ['Mar', 3.6], ['Apr', 5.2], ['May', 6.0], ['Jun', 4.8], ['Jul', 5.5], ['Aug', 6.8], ['Sep', 7.2], ['Oct', 7.5], ['Nov', 8.4]];
-export const EVENT_MIX = [['Weddings', 44, '#0b3fd9'], ['Corporate', 25, '#1a6bff'], ['Birthdays', 18, '#7aa9ff'], ['Festivals', 13, '#ff6b4a']];
+export const EVENT_MIX = [['Weddings', 44, '#130f26'], ['Corporate', 25, '#8b6cf0'], ['Birthdays', 18, '#b3a1f5'], ['Festivals', 13, '#ff6b4a']];
 
 export const inr = (n) => '₹' + Math.round(n).toLocaleString('en-IN');
 export const lakh = (n) => (n >= 100000 ? `₹${(n / 100000).toFixed(n % 100000 ? 1 : 0)}L` : `₹${Math.round(n / 1000)}K`);

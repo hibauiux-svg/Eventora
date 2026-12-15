@@ -7,15 +7,15 @@
   --subtle: #6b7280;
   --line: #e5e7eb;
   --line-input: #d9dce1;
-  /* Brand: Royal Sky blue */
-  --brand: #1a6bff;
-  --brand-soft: #eef4ff;
-  --brand-track: #dbe7ff;
-  --brand-text: #0b43b8;
-  --brand-ring: rgba(26, 107, 255, 0.18);
-  --brand-gradient: linear-gradient(180deg, #0b3fd9 0%, #1a6bff 45%, #3d86f5 100%);
-  --tile: #bfd4ff;
-  --tile-soft: #dbe7ff;
+  /* Brand: Midnight Silk (near-black → soft violet) */
+  --brand: #8b6cf0;
+  --brand-soft: #f6f3fe;
+  --brand-track: #e5dffc;
+  --brand-text: #4b3b86;
+  --brand-ring: rgba(139, 108, 240, 0.18);
+  --brand-gradient: linear-gradient(180deg, #0b0b12 0%, #2a2140 45%, #6b5a86 100%);
+  --tile: #d9cffa;
+  --tile-soft: #e5dffc;
   /* Accent: celebration coral (use sparingly) */
   --coral: #ff6b4a;
   --coral-soft: #fff3f0;
@@ -25,7 +25,7 @@
   --green-text: #1f7a4a;
   --purple-soft: #ece9ff;
   --purple-text: #5b3cc4;
-  --blue-soft: #e6eeff;
+  --blue-soft: #efebfd;
   --error: #b42318;
   --radius-sm: 10px;
   --radius-md: 14px;
@@ -149,7 +149,7 @@ html.fit .main { overflow: hidden; }
   font-size: 26px;
   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
 }
-.deco-balloon { left: 70%; top: 34%; background: #eef4ff; }
+.deco-balloon { left: 70%; top: 34%; background: #f6f3fe; }
 .deco-calendar { left: 4%; top: 78%; background: #fff; }
 
 .illus-card {
@@ -158,7 +158,7 @@ html.fit .main { overflow: hidden; }
   background: #fff;
   border-radius: 18px;
   padding: 18px 20px;
-  box-shadow: 0 14px 34px rgba(11, 29, 69, 0.18);
+  box-shadow: 0 14px 34px rgba(11, 11, 18, 0.18);
 }
 .pos-a { left: 0; top: 40px; transform: rotate(-4deg); }
 .pos-b { right: 0; top: 250px; transform: rotate(4deg); }
@@ -242,7 +242,7 @@ html.fit .main { overflow: hidden; }
 .btn-primary:active:not(:disabled) { transform: scale(0.98); }
 .btn-primary:disabled { background: var(--line); color: var(--subtle); cursor: not-allowed; }
 .btn-primary:focus-visible, .role-card:focus-visible, .chip:focus-visible, .back:focus-visible, .next-item:focus-visible {
-  outline: 3px solid rgba(26, 107, 255, 0.45);
+  outline: 3px solid rgba(139, 108, 240, 0.45);
   outline-offset: 2px;
 }
 
@@ -256,7 +256,7 @@ html.fit .main { overflow: hidden; }
   transition: border-color 0.15s, background 0.15s, transform 0.15s;
 }
 .role-card:hover { transform: translateY(-1px); border-color: #d4d7dd; }
-.role-card.selected { background: var(--brand-soft); border-color: var(--brand); box-shadow: 0 0 0 3px rgba(26, 107, 255, 0.12); }
+.role-card.selected { background: var(--brand-soft); border-color: var(--brand); box-shadow: 0 0 0 3px rgba(139, 108, 240, 0.12); }
 .role-icon {
   width: 60px; height: 60px; flex-shrink: 0; border-radius: var(--radius-md);
   background: var(--tile); display: flex; align-items: center; justify-content: center; font-size: 28px;
@@ -318,7 +318,7 @@ html.fit .main { overflow: hidden; }
   border-radius: var(--radius-md); background: #fff; border: 1.5px solid var(--line);
   transition: border-color 0.2s, box-shadow 0.2s;
 }
-.setup-item.active { border-color: var(--brand); box-shadow: 0 6px 18px rgba(26, 107, 255, 0.1); }
+.setup-item.active { border-color: var(--brand); box-shadow: 0 6px 18px rgba(139, 108, 240, 0.1); }
 .status { width: 28px; height: 28px; flex-shrink: 0; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
 .status-done { background: var(--green); color: #fff; }
 .status-active { border: 3px solid var(--brand-track); border-top-color: var(--brand); }
@@ -390,3 +390,7 @@ html.fit .main { overflow: hidden; }
   .role-title { font-size: 17px; }
   .btn-primary { width: 100%; justify-content: center; }
 }
+
+/* Logo doubles as a "back to home" link */
+.logo-btn { display: block; width: 100%; background: none; border: 0; padding: 0; color: inherit; cursor: pointer; }
+.logo-btn:focus-visible { outline: 3px solid rgba(255, 255, 255, .6); outline-offset: 4px; border-radius: 8px; }
