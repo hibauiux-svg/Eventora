@@ -392,6 +392,3 @@ html.fit .main { overflow: hidden; }
   .btn-primary { width: 100%; justify-content: center; }
 }
 
-/* Logo doubles as a "back to home" link */
-.logo-btn { display: block; width: 100%; background: none; border: 0; padding: 0; color: inherit; cursor: pointer; }
-.logo-btn:focus-visible { outline: 3px solid rgba(139, 108, 240, .5); outline-offset: 4px; border-radius: 8px; }

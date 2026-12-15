@@ -181,13 +181,13 @@ const CARDS = {
   ready: [[OffsiteCard, 'pos-c'], [PaymentCard, 'pos-b2']],
 };
 
-export default function LeftPanel({ screen, role, onHome }) {
+export default function LeftPanel({ screen, role }) {
   const copy = LEFT_COPY[screen];
   const title = typeof copy.title === 'function' ? copy.title(role) : copy.title;
 
   return (
     <aside className="left">
-      <button type="button" className="logo logo-btn" onClick={onHome} title="Back to home">Eventora</button>
+      <div className="logo">Eventora</div>
 
       <div className={`left-copy fade ${screen === 'details' ? 'tight' : ''}`} key={screen}>
         <span className="badge">
