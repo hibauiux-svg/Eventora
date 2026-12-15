@@ -19,12 +19,12 @@
 .tabs { display: flex; gap: 8px; flex-wrap: wrap; }
 .tabs button { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--border); background: #fff; color: #080808; border-radius: 999px; padding: 7px 14px; font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap; }
 .tabs button b { font-weight: 600; opacity: .7; }
-.tabs button.on { background: #080808; border-color: #080808; color: #fff; }
+.tabs button.on { background: #2a2140; border-color: #2a2140; color: #fff; }
 .tabs.sm button { padding: 5px 11px; font-size: 12px; }
 
 .pill { display: inline-flex; align-items: center; gap: 4px; border-radius: 999px; padding: 3px 10px; font-size: 11px; font-weight: 600; white-space: nowrap; }
 .pill-ok { background: #e9f9f0; color: #15803d; } .pill-warn { background: #fff4e0; color: #b45309; } .pill-err { background: #fdecec; color: #dc2626; }
-.pill-info { background: #f6f3fe; color: #4b3b86; } .pill-grey { background: #f1f3f6; color: #4b5563; } .pill-dark { background: #080808; color: #fff; }
+.pill-info { background: #f6f3fe; color: #4b3b86; } .pill-grey { background: #f1f3f6; color: #4b5563; } .pill-dark { background: #2a2140; color: #fff; }
 .pill-violet { background: #f3f0ff; color: #6d4fe0; } .pill-pink { background: #fdeef6; color: #be185d; } .pill-green { background: #e7f8ee; color: #128c4a; }
 
 .av { display: inline-grid; place-items: center; border-radius: 50%; font-weight: 600; color: #4b3b86; flex-shrink: 0; object-fit: cover; }
@@ -69,9 +69,9 @@
 .ev.click { cursor: pointer; transition: transform .15s; } .ev.click:hover { transform: translateY(-2px); }
 .ev-cover.noimg { display: grid; place-items: center; background: linear-gradient(135deg, #e5dffc, #f6f3fe); }
 
-.ev-banner { background: linear-gradient(90deg, #0b0b12 0%, #2a2140 50%, #6b5a86 100%); border-radius: 15px; padding: 22px 28px; color: #fff; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) 220px; gap: 20px; align-items: center; }
+.ev-banner { background: linear-gradient(90deg, #e6ddfb 0%, #f1e4f8 50%, #fde6e6 100%); border-radius: 15px; padding: 22px 28px; color: #2a2140; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) 220px; gap: 20px; align-items: center; }
 .ev-banner small { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 500; opacity: .85; } .ev-banner b { display: block; font-size: 15px; font-weight: 600; margin-top: 6px; }
-.ev-banner .bar { background: rgba(255, 255, 255, .3); margin: 10px 0 8px; }
+.ev-banner .bar { background: rgba(255, 255, 255, .75); margin: 10px 0 8px; }
 .ev-banner .pct { display: flex; justify-content: space-between; align-items: baseline; } .ev-banner .pct strong { font-size: 24px; }
 .cols-3 { display: grid; grid-template-columns: 1.35fr 1fr 1fr; gap: 16px; align-items: start; }
 .chk { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid #f0f2f5; }
@@ -155,9 +155,9 @@
 .tick span { position: absolute; left: -32px; top: -8px; width: 24px; text-align: right; font-size: 11px; color: #6b7280; }
 .col-b { position: relative; z-index: 1; flex: 1; max-width: 44px; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; }
 .col-b i { width: 100%; background: #d9cffa; border-radius: 8px 8px 0 0; transition: background .15s; }
-.col-b.last i, .col-b:hover i { background: linear-gradient(180deg, #0b0b12, #6b5a86); }
+.col-b.last i, .col-b:hover i { background: linear-gradient(180deg, #8b6cf0, #e9a8c4); }
 .col-b span { position: absolute; bottom: -22px; font-size: 11px; color: #6b7280; font-weight: 500; }
-.col-b em { position: absolute; margin-bottom: 8px; background: #080808; color: #fff; font-style: normal; font-size: 11px; font-weight: 600; border-radius: 7px; padding: 4px 8px; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .15s; }
+.col-b em { position: absolute; margin-bottom: 8px; background: #2a2140; color: #fff; font-style: normal; font-size: 11px; font-weight: 600; border-radius: 7px; padding: 4px 8px; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .15s; }
 .col-b.last em, .col-b:hover em { opacity: 1; }
 .chart-plot:hover .col-b.last:not(:hover) em { opacity: 0; }
 .donut-wrap { display: flex; align-items: center; gap: 20px; }
@@ -169,13 +169,13 @@
 
 /* finance */
 .fin-top { display: grid; grid-template-columns: 1.9fr 1fr 1fr; gap: 16px; }
-.balance { background: linear-gradient(90deg, #0b0b12 0%, #2a2140 50%, #6b5a86 100%); border-radius: 16px; padding: 24px 28px; color: #fff; display: flex; flex-direction: column; gap: 4px; }
+.balance { background: linear-gradient(90deg, #e6ddfb 0%, #f1e4f8 50%, #fde6e6 100%); border-radius: 16px; padding: 24px 28px; color: #2a2140; display: flex; flex-direction: column; gap: 4px; }
 .balance small { font-size: 14px; opacity: .85; } .balance strong { font-size: 38px; line-height: 1.15; } .balance em { font-style: normal; font-size: 12px; opacity: .8; }
 .balance .btns { display: flex; gap: 10px; margin-top: 14px; }
-.balance .d-btn { border: 0; color: #4b3b86; } .balance .d-btn.ghost { background: rgba(255, 255, 255, .16); color: #fff; border: 1px solid rgba(255, 255, 255, .4); }
+.balance .d-btn { border: 0; color: #4b3b86; } .balance .d-btn.ghost { background: rgba(255, 255, 255, .5); color: #2a2140; border: 1px solid rgba(42, 33, 64, .15); }
 .mini { display: flex; flex-direction: column; gap: 6px; } .mini small { font-size: 13px; color: #6b7280; font-weight: 500; margin-top: 10px; } .mini b { font-size: 24px; font-weight: 700; } .mini em { font-style: normal; font-size: 12px; color: #6b7280; }
 .fin-row { display: grid; grid-template-columns: 340px 1fr; gap: 16px; align-items: start; }
-.bankcard { background: linear-gradient(135deg, #0b0b12, #2a2140 60%, #6b5a86); color: #fff; border-radius: 14px; padding: 18px 20px; display: flex; flex-direction: column; gap: 18px; }
+.bankcard { background: linear-gradient(135deg, #7457e0, #9b80ee 55%, #d98bb0); color: #fff; border-radius: 14px; padding: 18px 20px; display: flex; flex-direction: column; gap: 18px; }
 .bankcard .pg-row b { font-size: 15px; } .bankcard strong { font-size: 20px; letter-spacing: .08em; } .bankcard small { font-size: 12px; opacity: .75; }
 .kv { display: flex; justify-content: space-between; font-size: 13px; padding: 11px 0; border-bottom: 1px solid #e8ebf0; } .kv span { color: #6b7280; font-weight: 500; } .kv b { font-weight: 600; }
 .pay-list { display: flex; flex-direction: column; gap: 12px; }

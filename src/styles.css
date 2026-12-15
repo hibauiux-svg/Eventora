@@ -7,13 +7,14 @@
   --subtle: #6b7280;
   --line: #e5e7eb;
   --line-input: #d9dce1;
-  /* Brand: Midnight Silk (near-black → soft violet) */
+  /* Brand: Soft Silk (lavender mist → blush, plum ink) */
   --brand: #8b6cf0;
   --brand-soft: #f6f3fe;
   --brand-track: #e5dffc;
   --brand-text: #4b3b86;
   --brand-ring: rgba(139, 108, 240, 0.18);
-  --brand-gradient: linear-gradient(180deg, #0b0b12 0%, #2a2140 45%, #6b5a86 100%);
+  --brand-gradient: linear-gradient(180deg, #ebe4fc 0%, #f4e8f8 55%, #fdebe9 100%);
+  --plum: #2a2140;
   --tile: #d9cffa;
   --tile-soft: #e5dffc;
   /* Accent: celebration coral (use sparingly) */
@@ -69,7 +70,7 @@ html.fit .main { overflow: hidden; }
   min-height: 0;
   border-radius: 28px;
   background: var(--brand-gradient);
-  color: #fff;
+  color: var(--plum);
   padding: 48px 48px 32px;
   display: flex;
   flex-direction: column;
@@ -130,10 +131,10 @@ html.fit .main { overflow: hidden; }
 .left-copy p {
   font-size: 16px;
   line-height: 26px;
-  color: rgba(255, 255, 255, 0.88);
+  color: #5d5872;
   max-width: 416px;
 }
-.left-foot { font-size: 14px; line-height: 22px; color: rgba(255, 255, 255, 0.85); }
+.left-foot { font-size: 14px; line-height: 22px; color: #6f6984; }
 
 .illus { position: relative; flex-grow: 1; min-height: 300px; }
 .illus-card, .deco { color: var(--ink); }
@@ -233,7 +234,7 @@ html.fit .main { overflow: hidden; }
 
 .btn-primary {
   height: 56px; padding: 0 32px; border: 0; border-radius: var(--radius-sm);
-  background: var(--ink); color: #fff;
+  background: var(--plum); color: #fff;
   font-size: 16px; line-height: 24px; font-weight: 600;
   display: inline-flex; align-items: center; gap: 8px;
   cursor: pointer; transition: background 0.15s, transform 0.1s;
@@ -393,4 +394,4 @@ html.fit .main { overflow: hidden; }
 
 /* Logo doubles as a "back to home" link */
 .logo-btn { display: block; width: 100%; background: none; border: 0; padding: 0; color: inherit; cursor: pointer; }
-.logo-btn:focus-visible { outline: 3px solid rgba(255, 255, 255, .6); outline-offset: 4px; border-radius: 8px; }
+.logo-btn:focus-visible { outline: 3px solid rgba(139, 108, 240, .5); outline-offset: 4px; border-radius: 8px; }
