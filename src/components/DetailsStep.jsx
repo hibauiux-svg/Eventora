@@ -29,7 +29,7 @@ export default function DetailsStep({ form, update, onSubmit, saving = false, er
   };
 
   return (
-    <form className="step fade" onSubmit={submit} noValidate>
+    <form className="step compact fade" onSubmit={submit} noValidate>
       <span className="hero-icon"><Emoji e="✍️" size={36} /></span>
       <h2>Tell us about you</h2>
       <p className="lead">We’ll use this to set up your event workspace.</p>
@@ -63,6 +63,7 @@ export default function DetailsStep({ form, update, onSubmit, saving = false, er
         </div>
       </div>
 
+      <div className="field-grid">
       <div className="field">
         <label htmlFor="email">
           Work email <span className="req">*</span>
@@ -123,6 +124,7 @@ export default function DetailsStep({ form, update, onSubmit, saving = false, er
           </span>
         )}
       </div>
+      </div>
 
       <fieldset className="types">
         <legend>
@@ -148,11 +150,11 @@ export default function DetailsStep({ form, update, onSubmit, saving = false, er
         </div>
         {form.picked.includes('other') && (
           <div className="field other fade">
-            <label htmlFor="other">What else do you run?</label>
+            <label htmlFor="other" className="sr-only">What else do you run?</label>
             <input
               id="other"
               className="input"
-              placeholder="e.g. Exhibitions, school events"
+              placeholder="What else do you run? e.g. Exhibitions"
               value={form.other}
               onChange={(e) => update({ other: e.target.value })}
             />
