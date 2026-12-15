@@ -8,18 +8,23 @@ import LoadingStep from './components/LoadingStep.jsx';
 import ReadyStep from './components/ReadyStep.jsx';
 import Dashboard from './components/Dashboard.jsx';
 import AuthStep from './components/AuthStep.jsx';
+import Landing from './components/Landing.jsx';
+import { setFit } from './fit.js';
 import { supabase, profileToForm, formToProfile } from './supabase.js';
 
 const EMPTY_FORM = { role: null, name: '', company: '', email: '', countryCode: '+91', phone: '', picked: [], other: '' };
-const SCREENS = ['role', 'details', 'loading', 'ready', 'dashboard'];
+const SCREENS = ['landing', 'role', 'details', 'loading', 'ready', 'dashboard'];
 
 // Optional URL params for reviewing a single screen:
-//   ?screen=details | loading | ready | dashboard    &frozen=1 keeps the loading screen still
+//   ?screen=landing | details | loading | ready | dashboard    &frozen=1 keeps the loading screen still
+//   ?screen=dashboard&page=events | event | enquiries | team | vendors | reports | withdraws | payments | settings
 function readInitial() {
   const params = new URLSearchParams(window.location.search);
   const review = SCREENS.includes(params.get('screen'));
-  // Real visitors go through login, then onboarding, then the dashboard; ?screen=… previews skip it.
-  const screen = review ? params.get('screen') : supabase ? 'boot' : 'role';
+  // Real visitors land on the marketing page first; ?screen=… previews skip it.
+  // Coming back from Google / an email link carries auth tokens: carry on into the app.
+  const authReturn = /access_token=|error_description=/.test(window.location.hash) || params.has('code');
+  const screen = review ? params.get('screen') : supabase && authReturn ? 'boot' : 'landing';
   const frozen = params.get('frozen') === '1';
   const demo = screen === 'loading' || screen === 'ready' || screen === 'dashboard';
   return {
@@ -71,6 +76,11 @@ export default function App() {
   const [saving, setSaving] = useState(false);
   const [saveError, setSaveError] = useState('');
   const handledUser = useRef(null);
+  const nextScreen = useRef(null); // where "Get started" leads once we know who is signed in
+  const goTo = (next) => {
+    nextScreen.current = next;
+    setScreen((s) => (s === 'landing' ? s : next)); // stay on the landing page until they click
+  };
 
   useEffect(() => {
     if (initial.review || !supabase) return undefined;
@@ -81,7 +91,7 @@ export default function App() {
       setUser(u);
       if (!u) {
         setForm(EMPTY_FORM);
-        setScreen('auth');
+        goTo('auth');
         return;
       }
       // Run outside the auth callback (Supabase recommends not awaiting inside it).
@@ -89,10 +99,10 @@ export default function App() {
         const { data: profile } = await supabase.from('profiles').select('*').eq('id', u.id).maybeSingle();
         if (profile?.onboarding_completed) {
           setForm(profileToForm(profile, u.email));
-          setScreen('dashboard');
+          goTo('dashboard');
         } else {
           setForm({ ...EMPTY_FORM, email: u.email || '', name: u.user_metadata?.full_name || u.user_metadata?.name || '' });
-          setScreen('role');
+          goTo('role');
         }
       }, 0);
     });
@@ -116,17 +126,31 @@ export default function App() {
 
   const logout = async () => {
     if (supabase && user) await supabase.auth.signOut();
-    else setScreen('role');
+    else setScreen('landing');
   };
 
+  // The landing page scrolls like a normal website; the app screens fit the window.
+  useEffect(() => {
+    setFit(screen !== 'landing');
+    if (screen === 'landing') window.scrollTo(0, 0);
+  }, [screen]);
+
+  const start = () => setScreen(nextScreen.current || (supabase ? 'auth' : 'role'));
+  const login = () => setScreen(user ? nextScreen.current || 'dashboard' : supabase ? 'auth' : 'role');
 
   if (screen === 'boot') return <div className="boot" aria-busy="true" />;
+  const saveProfile = async (patch) => {
+    const next = { ...form, ...patch };
+    setForm(next);
+    if (user && supabase) await supabase.from('profiles').upsert({ id: user.id, ...formToProfile(next) });
+  };
 
-  if (screen === 'dashboard') return <Dashboard form={form} role={role} onLogout={user ? logout : null} />;
+  if (screen === 'landing') return <Landing onStart={start} onLogin={login} loggedIn={!!user} />;
+  if (screen === 'dashboard') return <Dashboard form={form} role={role} onLogout={user ? logout : null} onProfile={saveProfile} />;
 
   return (
     <div className="shell">
-      <LeftPanel screen={screen} role={role} />
+      <LeftPanel screen={screen} role={role} onHome={() => setScreen('landing')} />
 
       <main className="main">
         <div className="main-inner">

@@ -23,7 +23,7 @@
 .dash-photo { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; }
 .dash-top .d-btn.primary { display: inline-flex; align-items: center; gap: 10px; border-radius: 12px; height: 48px; padding: 0 22px; font-size: 14px; }
 .dash-bell i { position: absolute; top: 10px; right: 11px; width: 8px; height: 8px; border-radius: 50%; background: var(--red); }
-.dash-me { font: inherit; background: #fff; text-align: left; display: flex; align-items: center; gap: 10px; border: 1px solid #e5e7eb; border-radius: 30px; padding: 6px 20px 6px 6px; }
+.dash-me { font: inherit; background: #fff; cursor: pointer; text-align: left; display: flex; align-items: center; gap: 10px; border: 1px solid #e5e7eb; border-radius: 30px; padding: 6px 20px 6px 6px; }
 .dash-me b { display: block; font-size: 14px; color: var(--ink); } .dash-me small { color: var(--grey); font-size: 12px; }
 
 .dash-hero { border-radius: 16px; padding: 14px 50px; background: linear-gradient(90deg, #e6ddfb 0%, #f1e4f8 50%, #fde6e6 100%); }
@@ -140,12 +140,3 @@ html.fit .dash-main { overflow: hidden; }
 }
 .dash-hero h1 .emoji { margin-left: 6px; }
 .empty .emoji { margin-right: 4px; }
-/* Phones: the sidebar becomes a scrolling menu bar */
-@media (max-width: 760px) {
-  .dash { flex-direction: column; }
-  .dash-side { display: block; flex: none; padding: 8px 10px; overflow-x: auto; position: sticky; top: 0; z-index: 6; }
-  .dash-logo, .dash-group { display: none; }
-  .dash-side nav, .dash-side nav > div { display: flex; gap: 6px; }
-  .dash-nav, .dash-nav.top { width: auto; margin: 0; height: 38px; padding: 0 12px; justify-content: flex-start; flex-shrink: 0; }
-  .dash-top { position: static; }
-}

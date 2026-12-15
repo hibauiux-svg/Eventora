@@ -5,6 +5,7 @@
 const DESIGN_W = 1280;
 const DESIGN_H = 860;
 const MIN_FIT_WIDTH = 900; // phones / narrow windows keep normal scrolling
+let enabled = true; // the scrolling landing page turns fitting off
 
 export function getFit() {
   return parseFloat(document.documentElement.style.getPropertyValue('--fit')) || 1;
@@ -15,7 +16,7 @@ function apply() {
   const w = window.innerWidth;
   const h = window.innerHeight;
   const html = document.documentElement;
-  if (w < MIN_FIT_WIDTH) {
+  if (!enabled || w < MIN_FIT_WIDTH) {
     html.classList.remove('fit');
     html.style.setProperty('--fit', '1');
     root.style.zoom = '';
@@ -36,3 +37,8 @@ export function startFit() {
   window.addEventListener('resize', apply);
 }
 
+export function setFit(on) {
+  if (enabled === on) return;
+  enabled = on;
+  apply();
+}
