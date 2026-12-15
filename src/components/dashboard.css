@@ -3,19 +3,21 @@
   position: relative; display: flex; height: 100vh; background: var(--cream); color: var(--navy); overflow: hidden; }
 .dash .red { color: var(--red); } .dash .green { color: #15803d; }
 
-.dash-side { flex: 0 0 240px; background: linear-gradient(180deg, #ebe4fc 0%, #f4e8f8 55%, #fdebe9 100%); padding: 0 15px 24px; overflow-y: auto; }
-.dash-logo { font-family: 'Kaushan Script', cursive; font-size: 28px; text-align: center; padding: 12px 0 13px; border-bottom: 1px solid rgba(42, 33, 64, .08); margin: 0 -15px 34px; color: #2a2140; }
+.dash-side { flex: 0 0 240px; background: linear-gradient(180deg, #ebe4fc 0%, #f4e8f8 55%, #fdebe9 100%); padding: 0 16px 24px; overflow-y: auto; }
+/* Logo block is exactly as tall as the top bar so both bottom lines meet; text lines up with the nav icons */
+.dash-logo { font-family: 'Kaushan Script', cursive; font-size: 28px; line-height: 1; height: var(--dash-top-h); display: flex; align-items: center; padding: 0 28px; border-bottom: 1px solid rgba(42, 33, 64, .08); margin: 0 -16px 20px; color: #2a2140; box-sizing: border-box; }
 .dash-nav { display: flex; align-items: center; gap: 12px; height: 44px; padding: 0 12px; border-radius: 12px; color: #4a4160; text-decoration: none; font-size: 15px; font-weight: 500; white-space: nowrap; margin-bottom: 4px; }
 .dash-nav svg { color: #6b5a86; flex-shrink: 0; }
 .dash-nav { width: 100%; border: 0; background: none; font: inherit; font-size: 14px; font-weight: 500; cursor: pointer; text-align: left; }
 .dash-nav:hover { background: rgba(255, 255, 255, .6); }
-.dash-nav.top { color: #2a2140; font-size: 14px; font-weight: 600; justify-content: center; height: 45px; margin: 0 5px 28px; gap: 10px; width: calc(100% - 10px); }
+.dash-nav.top { color: #2a2140; font-weight: 600; margin-bottom: 0; }
 .dash-nav.active, .dash-nav.active:hover { background: #fff; color: #2a2140; font-weight: 600; box-shadow: 0 6px 16px -8px rgba(90, 70, 156, .35); }
 .dash-nav.active svg { color: #8b6cf0; }
-.dash-group { font-weight: 600; font-size: 12px; line-height: 16px; letter-spacing: .08em; text-transform: uppercase; color: #8a83a0; margin: 18px 0 6px; }
+.dash-group { font-weight: 600; font-size: 12px; line-height: 16px; letter-spacing: .08em; text-transform: uppercase; color: #8a83a0; margin: 22px 0 8px; padding: 0 12px; }
 
+:root { --dash-top-h: 100px; }
 .dash-main { flex: 1; min-width: 0; overflow-y: auto; padding: 0 28px 20px; display: flex; flex-direction: column; gap: 16px; }
-.dash-top { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 16px; padding: 20px 28px; margin: 0 -28px; background: #fff; border-bottom: 1px solid var(--soft-line); }
+.dash-top { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 16px; height: var(--dash-top-h); box-sizing: border-box; flex-shrink: 0; padding: 0 28px; margin: 0 -28px; background: #fff; border-bottom: 1px solid var(--soft-line); }
 .dash-search { flex: 1; max-width: 680px; display: flex; align-items: center; gap: 10px; border: 1px solid var(--border); border-radius: 12px; padding: 0 14px; height: 48px; color: #6b7280; }
 .dash-search input { border: 0; outline: 0; flex: 1; font-size: 14px; background: none; }
 .dash-top .d-btn.primary { margin-left: auto; }
@@ -26,7 +28,7 @@
 .dash-me { font: inherit; background: #fff; cursor: pointer; text-align: left; display: flex; align-items: center; gap: 10px; border: 1px solid #e5e7eb; border-radius: 30px; padding: 6px 20px 6px 6px; }
 .dash-me b { display: block; font-size: 14px; color: var(--ink); } .dash-me small { color: var(--grey); font-size: 12px; }
 
-.dash-hero { border-radius: 16px; padding: 14px 50px; background: linear-gradient(90deg, #e6ddfb 0%, #f1e4f8 50%, #fde6e6 100%); }
+.dash-hero { border-radius: 16px; padding: 18px 20px; background: linear-gradient(90deg, #e6ddfb 0%, #f1e4f8 50%, #fde6e6 100%); }
 .dash-hero h1 { font-size: 28px; font-weight: 600; } .dash-hero h1 { color: #2a2140; } .dash-hero p { font-size: 15px; margin-top: 2px; color: #5d5872; }
 
 .d-card { background: #fff; border-radius: 15px; padding: 16px 20px 18px; }
@@ -132,7 +134,7 @@ html.fit .dash-main { overflow: hidden; }
   .dash-side { display: none; }
   .ev-grid { grid-template-columns: 1fr; }
   .dash-main { overflow: visible; padding: 0 14px 20px; }
-  .dash-top { margin: 0 -14px; padding: 12px 14px; gap: 10px; }
+  .dash-top { margin: 0 -14px; padding: 12px 14px; gap: 10px; height: auto; }
   .dash-search { min-width: 0; }
   .dash-me, .dash-top .d-btn.primary { display: none; }
   .dash-hero { padding: 18px 20px; } .dash-hero h1 { font-size: 22px; }
