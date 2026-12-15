@@ -66,6 +66,7 @@ html.fit .main { overflow: hidden; }
 }
 
 .left {
+  order: 2; /* graphics panel sits on the right */
   flex: 0 0 clamp(420px, 37.2%, 620px);
   min-height: 0;
   border-radius: 28px;
@@ -380,7 +381,7 @@ html.fit .main { overflow: hidden; }
 /* ---------- Small screens ---------- */
 @media (max-width: 720px) {
   .shell { padding: 12px; gap: 12px; }
-  .left { flex: 1 1 100%; min-height: 0; padding: 28px 24px; }
+  .left { order: 0; flex: 1 1 100%; min-height: 0; padding: 28px 24px; }
   .left-copy { margin-top: 28px; }
   .left h1 { font-size: 26px; }
   .illus, .left-foot { display: none; }
