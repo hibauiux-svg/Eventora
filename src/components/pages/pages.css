@@ -247,3 +247,7 @@ html.fit .dash-main.fill { overflow: hidden; } .dash-main.fill .pg { flex: 1; mi
   .dash-top { position: static; }
   .split .list { max-height: 360px; }
 }
+
+.d-btn.logout-yes { background: #c0392b; border-color: #c0392b; color: #fff; }
+.d-btn.logout-yes:hover { background: #a93226; }
+.logout-note { margin: 0; color: #5d5872; font-size: 14px; }

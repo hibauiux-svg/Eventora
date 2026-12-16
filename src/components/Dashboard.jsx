@@ -9,6 +9,7 @@ import EnquiriesPage from './pages/Enquiries.jsx';
 import { TeamPage, VendorsPage, ReportsPage } from './pages/Manage.jsx';
 import { WithdrawsPage, PaymentsPage } from './pages/Finance.jsx';
 import { SettingsPage, NotificationsPanel } from './pages/Settings.jsx';
+import { Modal } from './pages/ui.jsx';
 import { ALL_EVENTS, ENQUIRIES, MEMBERS, VENDORS, PAYMENTS, WITHDRAWALS, NOTIFICATIONS } from '../appData.js';
 
 const EVENTS = [
@@ -104,6 +105,7 @@ export default function Dashboard({ form, role, onLogout, onProfile }) {
   const [notifs, setNotifs] = useState(NOTIFICATIONS);
   const [notifOpen, setNotifOpen] = useState(false);
   const [newOpen, setNewOpen] = useState(false);
+  const [logoutOpen, setLogoutOpen] = useState(false);
   const unread = notifs.filter((n) => n.unread).length;
   const openEvent = (id) => go('event', { event: id });
   const createEvent = (ev) => { setEvents((l) => [ev, ...l]); setNewOpen(false); say(`${ev.name} created with a ready checklist`); openEvent(ev.id); };
@@ -213,7 +215,7 @@ export default function Dashboard({ form, role, onLogout, onProfile }) {
             <span><b>{firstName}</b><small>{role.title}</small></span>
           </button>
           {onLogout && (
-            <button type="button" className="dash-bell dash-logout" aria-label="Log out" title="Log out" onClick={onLogout}>
+            <button type="button" className="dash-bell dash-logout" aria-label="Log out" title="Log out" onClick={() => setLogoutOpen(true)}>
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 17l5-5-5-5M15 12H4" />
               </svg>
@@ -364,6 +366,12 @@ export default function Dashboard({ form, role, onLogout, onProfile }) {
       </div>
       {notifOpen && <NotificationsPanel items={notifs} setItems={setNotifs} onClose={() => setNotifOpen(false)} onAction={notifAction} />}
       {newOpen && <NewEventModal onClose={() => setNewOpen(false)} onCreate={createEvent} />}
+      {logoutOpen && (
+        <Modal title="Log out of Eventora?" sub="You’ll need to sign in again to see your events." onClose={() => setLogoutOpen(false)}
+          footer={<><button type="button" className="d-btn" autoFocus onClick={() => setLogoutOpen(false)}>Stay logged in</button><button type="button" className="d-btn logout-yes" onClick={() => { setLogoutOpen(false); onLogout(); }}>Log out</button></>}>
+          <p className="logout-note">Any changes you made are saved.</p>
+        </Modal>
+      )}
       {toast && <div className="toast" role="status">{toast}</div>}
     </div>
   );
