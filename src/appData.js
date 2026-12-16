@@ -29,7 +29,7 @@ export const EVENT_VENDORS = {
   emma: [
     ['🔊', 'Sound & lights', 'Calicut Beats', 'Replace', 'err'], ['🍽️', 'Catering', 'Malabar Kitchens', 'Confirmed', 'ok'],
     ['🌸', 'Decor', 'Petal & Pine', 'Confirmed', 'ok'], ['📸', 'Photography', 'Frame Story', 'Confirmed', 'ok'],
-    ['🎵', 'Live band', 'Backwater Band', 'Pending', 'warn'], ['🚗', 'Transport', 'Kochi Cabs', 'Confirmed', 'ok'], ['💄', 'Makeup', 'Glow Studio', 'Confirmed', 'ok'],
+    ['🎵', 'Live band', 'Backwater Band', 'Pending', 'warn'], ['🚗', 'Transport', 'Kochi Cabs', 'Confirmed', 'ok'],
   ],
 };
 
@@ -46,7 +46,7 @@ export const MEMBERS = [
   { name: 'Arjun', email: 'arjun@eventora.app', role: 'Team member', events: 0, tasks: 0, status: 'Invite pending' },
 ];
 
-export const VENDOR_CATS = [['catering', '🍽️', 'Catering'], ['decor', '🌸', 'Decor'], ['sound', '🔊', 'Sound & lights'], ['photo', '📸', 'Photography'], ['venue', '🏛️', 'Venues'], ['transport', '🚗', 'Transport'], ['makeup', '💄', 'Makeup']];
+export const VENDOR_CATS = [['catering', '🍽️', 'Catering'], ['decor', '🌸', 'Decor'], ['sound', '🔊', 'Sound & lights'], ['photo', '📸', 'Photography'], ['venue', '🏛️', 'Venues'], ['transport', '🚗', 'Transport']];
 
 export const VENDORS = [
   { id: 'v1', cat: 'catering', name: 'Malabar Kitchens', city: 'Kozhikode', rating: 4.9, reviews: 42, avail: ['Available', 'ok'], price: '₹450 / plate', booked: 14 },
@@ -54,7 +54,6 @@ export const VENDORS = [
   { id: 'v3', cat: 'photo', name: 'Frame Story', city: 'Kochi', rating: 4.9, reviews: 56, avail: ['Busy on 12 Nov', 'warn'], price: '₹65,000', booked: 9 },
   { id: 'v4', cat: 'sound', name: 'Calicut Beats', city: 'Kozhikode', rating: 3.6, reviews: 18, avail: ['Cancelled last event', 'err'], price: '₹45,000', booked: 6 },
   { id: 'v5', cat: 'venue', name: 'Le Méridien Kochi', city: 'Kochi', rating: 4.7, reviews: 27, avail: ['2 dates left in Dec', 'warn'], price: '₹3,50,000', booked: 5 },
-  { id: 'v6', cat: 'makeup', name: 'Glow Studio', city: 'Thrissur', rating: 4.8, reviews: 64, avail: ['Available', 'ok'], price: '₹18,000', booked: 12 },
   { id: 'v7', cat: 'sound', name: 'SoundCraft Live', city: 'Kochi', rating: 4.8, reviews: 39, avail: ['Available on 12 Nov', 'ok'], price: '₹55,000', booked: 4 },
   { id: 'v8', cat: 'sound', name: 'Echo Events AV', city: 'Kozhikode', rating: 4.6, reviews: 22, avail: ['Available', 'ok'], price: '₹40,000', booked: 2 },
   { id: 'v9', cat: 'transport', name: 'Kochi Cabs', city: 'Kochi', rating: 4.5, reviews: 51, avail: ['Available', 'ok'], price: '₹2,500 / car', booked: 8 },
