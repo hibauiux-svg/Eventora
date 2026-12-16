@@ -17,25 +17,3 @@
 .stat-boxes b { font-size: 14px; font-weight: 600; }
 .amount { font-size: 24px; font-weight: 700; }
 .mt-6 { margin-top: 6px; }
-
-/* Real event clip + one Eventora card per onboarding screen (matches the website hero) */
-.ob-tile {
-  position: absolute; left: 0; top: 6px; width: 66%; margin: 0; padding: 8px 8px 0; z-index: 1;
-  background: #fff; border-radius: 20px; box-shadow: 0 22px 50px rgba(74, 56, 140, .22);
-  transform: rotate(-4deg); animation: ob-in .6s cubic-bezier(.2, .9, .3, 1.2) both, float 7s ease-in-out infinite .6s;
-}
-.ob-tile video { display: block; width: 100%; aspect-ratio: 4 / 3.3; object-fit: cover; border-radius: 14px; background: #e9e3f7; }
-.ob-tile figcaption { padding: 9px 6px 11px; font-size: 14px; font-weight: 600; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.ob-tile .tape { position: absolute; top: -11px; left: 50%; width: 70px; height: 22px; margin-left: -35px; background: rgba(214, 200, 250, .8); transform: rotate(-5deg); border-radius: 3px; }
-.illus-card.pos-v { right: 0; bottom: 4px; top: auto; z-index: 2; width: 270px; transform: rotate(3deg); animation: ob-in .6s cubic-bezier(.2, .9, .3, 1.2) .12s both, float 8s ease-in-out infinite 1s; }
-.ob-sticker {
-  position: absolute; right: 8%; top: 2%; z-index: 3; display: grid; place-items: center; width: 84px; height: 84px; padding: 8px; border-radius: 50%;
-  background: #f0805f; color: #fff; font-weight: 800; font-size: 14px; line-height: 1.1; text-align: center; transform: rotate(-12deg);
-  box-shadow: 0 12px 28px rgba(240, 128, 95, .4); animation: ob-pop .7s cubic-bezier(.2, 1.6, .4, 1) .35s both;
-}
-.illus .deco-balloon { left: auto; right: 2%; top: 40%; }
-@keyframes ob-in { from { opacity: 0; transform: translateY(18px) rotate(0deg) scale(.96); } }
-@keyframes ob-pop { from { opacity: 0; transform: scale(.2) rotate(-90deg); } }
-@media (prefers-reduced-motion: reduce) {
-  .ob-tile, .illus-card.pos-v, .ob-sticker { animation: none; }
-}
