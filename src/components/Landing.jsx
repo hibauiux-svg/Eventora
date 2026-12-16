@@ -176,6 +176,88 @@ function EnquiryCard() {
 
 const SHOWCASE_CARDS = { checklist: ChecklistCard, team: TeamCard, enquiry: EnquiryCard };
 
+
+// ---------- Animated hero bits ----------
+const reducedMotion = () => typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+
+const HERO_WORDS = ['wedding.', 'birthday.', 'product launch.', 'music fest.', 'reception.'];
+function RotatingWord() {
+  const [i, setI] = useState(0);
+  useEffect(() => {
+    if (reducedMotion()) return undefined;
+    const t = setInterval(() => setI((x) => (x + 1) % HERO_WORDS.length), 2400);
+    return () => clearInterval(t);
+  }, []);
+  return <span className="lp-rot"><span key={i} className="lp-rot-w">{HERO_WORDS[i]}</span></span>;
+}
+
+function CountUp({ to, ms = 1400 }) {
+  const [n, setN] = useState(() => (reducedMotion() ? to : 0));
+  useEffect(() => {
+    if (reducedMotion()) return undefined;
+    let raf; const t0 = performance.now();
+    const tick = (t) => { const k = Math.min(1, (t - t0) / ms); setN(Math.round(to * (1 - (1 - k) ** 3))); if (k < 1) raf = requestAnimationFrame(tick); };
+    const start = setTimeout(() => { raf = requestAnimationFrame(tick); }, 700);
+    return () => { clearTimeout(start); cancelAnimationFrame(raf); };
+  }, [to, ms]);
+  return <>₹{n.toLocaleString('en-IN')}</>;
+}
+
+const LIVE_TASKS = ['Venue booked', 'Catering tasting', 'Stage decor', 'Sound check'];
+function LiveChecklist() {
+  const [done, setDone] = useState(() => (reducedMotion() ? 3 : 0));
+  useEffect(() => {
+    if (reducedMotion()) return undefined;
+    const t = setInterval(() => setDone((d) => (d >= LIVE_TASKS.length + 1 ? 0 : d + 1)), 1300);
+    return () => clearInterval(t);
+  }, []);
+  const n = Math.min(done, LIVE_TASKS.length);
+  return (
+    <div className="lp-float f-live">
+      <div className="lp-live-head"><b>Emma &amp; Ben’s Wedding</b><span className="pl lav">{n}/{LIVE_TASKS.length} done</span></div>
+      <ul className="lp-live-list">
+        {LIVE_TASKS.map((t, i) => <li key={t} className={i < n ? 'on' : ''}><i aria-hidden="true">✓</i>{t}</li>)}
+      </ul>
+      <div className="lp-live-bar"><i style={{ width: `${(n / LIVE_TASKS.length) * 100}%` }} /></div>
+    </div>
+  );
+}
+
+const TOASTS = [['📥', 'New enquiry', 'Priya Menon · Wedding · 250 guests'], ['✅', 'Task done', 'Anjali finished “Stage decor”'], ['💸', 'Payment received', '₹45,000 from Amala Nair']];
+function LiveToast() {
+  const [i, setI] = useState(0);
+  useEffect(() => {
+    if (reducedMotion()) return undefined;
+    const t = setInterval(() => setI((x) => (x + 1) % TOASTS.length), 3600);
+    return () => clearInterval(t);
+  }, []);
+  const [e, t, s] = TOASTS[i];
+  return (
+    <div className="lp-toast" key={i}>
+      <span className="lp-ico lav"><Emoji e={e} size={20} /></span>
+      <div><b>{t}</b><small>{s}</small></div>
+    </div>
+  );
+}
+
+function useTilt() {
+  const ref = useRef(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || reducedMotion() || !window.matchMedia('(pointer: fine)').matches) return undefined;
+    const move = (ev) => {
+      const r = el.getBoundingClientRect();
+      const x = (ev.clientX - r.left) / r.width - 0.5; const y = (ev.clientY - r.top) / r.height - 0.5;
+      el.style.setProperty('--rx', `${(-y * 6).toFixed(2)}deg`); el.style.setProperty('--ry', `${(x * 8).toFixed(2)}deg`);
+      el.style.setProperty('--px', `${(x * 18).toFixed(1)}px`); el.style.setProperty('--py', `${(y * 14).toFixed(1)}px`);
+    };
+    const leave = () => { ['--rx', '--ry', '--px', '--py'].forEach((k) => el.style.removeProperty(k)); };
+    el.addEventListener('pointermove', move); el.addEventListener('pointerleave', leave);
+    return () => { el.removeEventListener('pointermove', move); el.removeEventListener('pointerleave', leave); };
+  }, []);
+  return ref;
+}
+
 export default function Landing({ onStart, onLogin, loggedIn }) {
   const ref = useReveal();
   const [scrolled, setScrolled] = useState(false);
@@ -190,6 +272,7 @@ export default function Landing({ onStart, onLogin, loggedIn }) {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
+  const tilt = useTilt();
   const jump = (id) => {
     setMenu(false);
     document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -217,10 +300,13 @@ export default function Landing({ onStart, onLogin, loggedIn }) {
 
       {/* ---------- Hero ---------- */}
       <section className="lp-hero">
+        <div className="lp-aura" aria-hidden="true"><i className="a1" /><i className="a2" /><i className="a3" /><b className="s1">✦</b><b className="s2">✦</b><b className="s3">✦</b><b className="s4">✦</b></div>
         <div className="lp-wrap lp-hero-in">
           <div className="lp-hero-copy">
             <span className="lp-chip rise"><i className="dot" /> New · Vendor directory &amp; WhatsApp alerts</span>
-            <h1 className="rise" style={{ '--d': '.06s' }}>Plan every event.<br />Miss nothing.</h1>
+            <h1 className="rise" style={{ '--d': '.06s' }} aria-label="Plan every event. Miss nothing.">
+              <span aria-hidden="true">Plan every<br /><RotatingWord /><br />Miss <span className="lp-under">nothing.<svg viewBox="0 0 300 24" preserveAspectRatio="none"><path d="M4 16 C 60 6, 120 6, 170 13 S 260 22, 296 8" /></svg></span></span>
+            </h1>
             <p className="rise" style={{ '--d': '.12s' }}>
               Eventora brings enquiries, vendors, budgets and approvals into one calm workspace, so your team can run weddings, launches and festivals without the chaos.
             </p>
@@ -234,7 +320,8 @@ export default function Landing({ onStart, onLogin, loggedIn }) {
             </div>
           </div>
 
-          <div className="lp-hero-art rise" style={{ '--d': '.16s' }}>
+          <div className="lp-hero-art rise" style={{ '--d': '.16s' }} ref={tilt}>
+            <LiveToast />
             <div className="lp-shot">
               <img src="/landing/dashboard.jpg" alt="Eventora dashboard showing upcoming events, alerts and task assignment" />
             </div>
@@ -251,9 +338,10 @@ export default function Landing({ onStart, onLogin, loggedIn }) {
                 <span className="lp-ico mint"><Emoji e="💵" size={26} /></span>
                 <div><b>Payment received</b><small>Emma &amp; Ben · Advance</small></div>
               </div>
-              <div className="lp-row big"><strong>₹1,20,000</strong><span className="pl green">✓ Paid</span></div>
+              <div className="lp-row big"><strong><CountUp to={120000} /></strong><span className="pl green">✓ Paid</span></div>
               <small className="lp-muted">via UPI · Today, 10:24 AM</small>
             </div>
+            <LiveChecklist />
           </div>
         </div>
         <div className="lp-wrap">
