@@ -178,81 +178,128 @@ function EnquiryCard() {
 const SHOWCASE_CARDS = { checklist: ChecklistCard, team: TeamCard, enquiry: EnquiryCard };
 
 
-// ---------- Animated hero bits ----------
-
-const HERO_WORDS = [['wedding.', 'wedding'], ['birthday.', 'birthday'], ['music fest.', 'festival'], ['conference.', 'conference'], ['reception.', 'toast']];
+// ---------- Hero: a wall of real events that opens on scroll ----------
+const HERO_WORDS = ['wedding.', 'birthday.', 'music fest.', 'conference.', 'reception.'];
 function RotatingWord() {
   const [i, setI] = useState(0);
   useEffect(() => {
     if (reducedMotion()) return undefined;
-    const t = setInterval(() => setI((x) => (x + 1) % HERO_WORDS.length), 2400);
+    const t = setInterval(() => setI((x) => (x + 1) % HERO_WORDS.length), 2600);
     return () => clearInterval(t);
   }, []);
-  return (
-    <>
-      <span className="lp-cap" aria-hidden="true">
-        {HERO_WORDS.map(([, clip], k) => <img key={clip} src={media(`${clip}.jpg`)} alt="" className={k === i ? 'on' : ''} />)}
-      </span>
-      <span className="lp-rot"><span key={i} className="lp-rot-w">{HERO_WORDS[i][0]}</span></span>
-    </>
-  );
+  return <span className="lp-rot"><span key={i} className="lp-rot-w">{HERO_WORDS[i]}</span></span>;
 }
 
-const REEL = [['wedding', '💍 Weddings'], ['dj', '🎧 DJ nights'], ['birthday', '🎂 Birthdays'], ['conference', '🎤 Conferences'], ['decor', '🌸 Decor & styling'], ['festival', '🎶 Music fests'], ['toast', '🥂 Receptions']];
+// Small Eventora cards that sit between the photos on the wall
+const WALL_UI = {
+  pay: () => (<><div className="w-head"><Emoji e="💸" size={18} /><b>Payment received</b></div><strong>₹1,20,000</strong><span className="pl green">✓ Paid · UPI</span></>),
+  enq: () => (<><div className="w-head"><Emoji e="📩" size={18} /><b>New enquiry</b></div><small>Priya · Wedding</small><span className="pl lav">250 guests</span></>),
+  task: () => (<><div className="w-head"><Emoji e="📋" size={18} /><b>Emma &amp; Ben</b></div><small>Checklist · 3 of 4 done</small><div className="lp-bar"><i className="vio" style={{ width: '75%' }} /></div></>),
+  vendor: () => (<><div className="w-head"><Emoji e="🎧" size={18} /><b>Sound &amp; lights</b></div><small>Vendor · Calicut</small><span className="pl green">✓ Confirmed</span></>),
+  team: () => (<><div className="w-head"><Emoji e="👥" size={18} /><b>Event team</b></div><span className="w-avs"><img src="/avatars/rahul.jpg" alt="" /><img src="/avatars/gopika.jpg" alt="" /><img src="/avatars/anjali.jpg" alt="" /><em>+11</em></span></>),
+};
 
-const LIVE_TASKS = ['Venue booked', 'Catering tasting', 'Stage decor', 'Sound check'];
-function LiveChecklist() {
-  const [done, setDone] = useState(() => (reducedMotion() ? 3 : 0));
-  useEffect(() => {
-    if (reducedMotion()) return undefined;
-    const t = setInterval(() => setDone((d) => (d >= LIVE_TASKS.length + 1 ? 0 : d + 1)), 1300);
-    return () => clearInterval(t);
-  }, []);
-  const n = Math.min(done, LIVE_TASKS.length);
-  return (
-    <div className="lp-float f-live">
-      <div className="lp-live-head"><b>Emma &amp; Ben’s Wedding</b><span className="pl lav">{n}/{LIVE_TASKS.length} done</span></div>
-      <ul className="lp-live-list">
-        {LIVE_TASKS.map((t, i) => <li key={t} className={i < n ? 'on' : ''}><i aria-hidden="true">✓</i>{t}</li>)}
-      </ul>
-      <div className="lp-live-bar"><i style={{ width: `${(n / LIVE_TASKS.length) * 100}%` }} /></div>
-    </div>
-  );
+// Seven columns: photo (p), video (v) or Eventora card (u). Each column drifts on its own.
+const WALL = [
+  [['p', 'newlyweds'], ['u', 'pay'], ['p', 'stage'], ['p', 'sparkler']],
+  [['p', 'ceiling'], ['v', 'birthday'], ['u', 'enq'], ['p', 'speaker']],
+  [['p', 'gala'], ['p', 'cheers', 'tall'], ['u', 'vendor'], ['p', 'crowd']],
+  [['v', 'wedding'], ['u', 'task'], ['p', 'decor'], ['p', 'conference']],
+  [['p', 'dj'], ['p', 'toast'], ['u', 'team'], ['p', 'birthday']],
+  [['u', 'enq'], ['v', 'festival'], ['p', 'newlyweds'], ['p', 'gala']],
+  [['p', 'sparkler'], ['p', 'conference'], ['u', 'pay'], ['p', 'ceiling']],
+];
+
+function WallItem({ item, paused }) {
+  const [kind, name, shape] = item;
+  if (kind === 'u') { const Ui = WALL_UI[name]; return <div className="w-card w-ui"><Ui /></div>; }
+  if (kind === 'v') return <div className="w-card w-media"><Clip name={name} paused={paused} /></div>;
+  return <div className={`w-card w-media ${shape || ''}`}><img src={media(`${name}.jpg`)} alt="" loading="lazy" /></div>;
 }
 
-const TOASTS = [['📥', 'New enquiry', 'Priya Menon · Wedding · 250 guests'], ['✅', 'Task done', 'Anjali finished “Stage decor”'], ['💸', 'Payment received', '₹45,000 from Amala Nair']];
-function LiveToast() {
-  const [i, setI] = useState(0);
-  useEffect(() => {
-    if (reducedMotion()) return undefined;
-    const t = setInterval(() => setI((x) => (x + 1) % TOASTS.length), 3600);
-    return () => clearInterval(t);
-  }, []);
-  const [e, t, s] = TOASTS[i];
-  return (
-    <div className="lp-toast" key={i}>
-      <span className="lp-ico lav"><Emoji e={e} size={20} /></span>
-      <div><b>{t}</b><small>{s}</small></div>
-    </div>
-  );
-}
+const OCCASION_CARDS = [['💍', 'Weddings', '250 guests · 3 days'], ['🎤', 'Conferences', '40 speakers'], ['🎂', 'Birthdays', 'Themes & decor'], ['🎶', 'Music fests', '3 stages · 48 vendors'], ['🚀', 'Launches', 'Run-of-show'], ['🏝️', 'Offsites', 'Flights for 24'], ['🍽️', 'Private dinners', 'Menus & tastings']];
 
-function useTilt() {
-  const ref = useRef(null);
+function WallHero({ onStart, onDemo }) {
+  const sec = useRef(null);
+  const stage = useRef(null);
+  const [paused, setPaused] = useState(false);
+  const still = useRef(false);
+
   useEffect(() => {
-    const el = ref.current;
-    if (!el || reducedMotion() || !window.matchMedia('(pointer: fine)').matches) return undefined;
-    const move = (ev) => {
+    const el = sec.current; const st = stage.current;
+    if (!el || !st) return undefined;
+    still.current = reducedMotion();
+    if (still.current) { st.style.setProperty('--p', '1'); st.classList.add('open'); return undefined; }
+    let raf = 0;
+    const update = () => {
+      raf = 0;
       const r = el.getBoundingClientRect();
-      const x = (ev.clientX - r.left) / r.width - 0.5; const y = (ev.clientY - r.top) / r.height - 0.5;
-      el.style.setProperty('--rx', `${(-y * 6).toFixed(2)}deg`); el.style.setProperty('--ry', `${(x * 8).toFixed(2)}deg`);
-      el.style.setProperty('--px', `${(x * 18).toFixed(1)}px`); el.style.setProperty('--py', `${(y * 14).toFixed(1)}px`);
+      const p = Math.min(1, Math.max(0, -r.top / (window.innerHeight * 0.75)));
+      st.style.setProperty('--p', p.toFixed(3));
+      st.classList.toggle('open', p > 0.55);
     };
-    const leave = () => { ['--rx', '--ry', '--px', '--py'].forEach((k) => el.style.removeProperty(k)); };
-    el.addEventListener('pointermove', move); el.addEventListener('pointerleave', leave);
-    return () => { el.removeEventListener('pointermove', move); el.removeEventListener('pointerleave', leave); };
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
+    const onMove = (e) => {
+      st.style.setProperty('--mx', (e.clientX / window.innerWidth - 0.5).toFixed(3));
+      st.style.setProperty('--my', (e.clientY / window.innerHeight - 0.5).toFixed(3));
+    };
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    if (window.matchMedia('(pointer: fine)').matches) st.addEventListener('pointermove', onMove);
+    return () => { window.removeEventListener('scroll', onScroll); window.removeEventListener('resize', onScroll); st.removeEventListener('pointermove', onMove); cancelAnimationFrame(raf); };
   }, []);
-  return ref;
+
+  // Tabbing into the hidden copy opens the hero so the focused button is visible
+  const openForFocus = () => {
+    const el = sec.current;
+    if (!el || still.current || stage.current?.classList.contains('open')) return;
+    window.scrollTo({ top: el.offsetTop + window.innerHeight * 0.75, behavior: 'smooth' });
+  };
+
+  const mid = (WALL.length - 1) / 2;
+  return (
+    <section className={`lp-wh ${paused ? 'paused' : ''}`} ref={sec} aria-label="Eventora – plan every event">
+      <div className="lp-wh-stage" ref={stage}>
+        <div className="lp-wall" aria-hidden="true">
+          {WALL.map((col, i) => (
+            <div key={i} className="lp-col" style={{ '--c': i - mid, '--ac': Math.abs(i - mid) / mid, '--dur': `${54 + (i % 3) * 12}s`, '--dir': i % 2 ? 'reverse' : 'normal' }}>
+              <div className="lp-col-track">
+                {[0, 1].map((d) => [...col, ...col].map((item, k) => <WallItem key={`${d}-${k}`} item={item} paused={paused} />))}
+              </div>
+            </div>
+          ))}
+        </div>
+        <div className="lp-wh-veil" aria-hidden="true" />
+
+        <div className="lp-wh-center">
+          <div className="lp-wh-copy" onFocusCapture={openForFocus}>
+            <span className="lp-wh-icon"><Emoji e="🎉" size={26} /></span>
+            <p className="lp-wh-eyebrow">Event management for planners &amp; agencies</p>
+            <h1 aria-label="Plan every event. Miss nothing."><span aria-hidden="true">Plan every <RotatingWord /><br />Miss nothing.</span></h1>
+            <p className="lp-wh-sub">Enquiries, vendors, budgets and approvals in one calm workspace – so your team can run weddings, launches and festivals without the chaos.</p>
+          </div>
+          <div className="lp-wh-ctas">
+            <button type="button" className="lp-btn dark lg lp-wh-main" onClick={onStart}>Start planning free</button>
+            <button type="button" className="lp-btn ghost lg lp-wh-demo" onClick={onDemo} onFocus={openForFocus}><span className="play" aria-hidden="true">▶</span> Watch demo</button>
+          </div>
+        </div>
+
+        <p className="lp-wh-hint" aria-hidden="true">Move to look around · scroll to open</p>
+        <button type="button" className="lp-wh-pause" onClick={() => setPaused((v) => !v)} aria-pressed={paused}>
+          <span aria-hidden="true">{paused ? '▶' : '❚❚'}</span> {paused ? 'Play motion' : 'Pause motion'}
+        </button>
+
+        <div className="lp-wh-strip" aria-hidden="true">
+          <div className="lp-wh-strip-track">
+            {[0, 1].map((d) => OCCASION_CARDS.map(([e, t, s]) => (
+              <div key={`${d}${t}`} className="lp-occ"><Emoji e={e} size={22} /><div><b>{t}</b><small>{s}</small></div></div>
+            )))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
 }
 
 export default function Landing({ onStart, onLogin, loggedIn }) {
@@ -269,7 +316,6 @@ export default function Landing({ onStart, onLogin, loggedIn }) {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const tilt = useTilt();
   const jump = (id) => {
     setMenu(false);
     document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -296,50 +342,7 @@ export default function Landing({ onStart, onLogin, loggedIn }) {
       </header>
 
       {/* ---------- Hero ---------- */}
-      <section className="lp-hero">
-        <div className="lp-aura" aria-hidden="true"><i className="a1" /><i className="a2" /><i className="a3" /><b className="s1">✦</b><b className="s2">✦</b><b className="s3">✦</b><b className="s4">✦</b></div>
-        <div className="lp-wrap lp-hero-in">
-          <div className="lp-hero-copy">
-            <span className="lp-chip rise"><i className="dot" /> New · Vendor directory &amp; WhatsApp alerts</span>
-            <h1 className="rise" style={{ '--d': '.06s' }} aria-label="Plan every event. Miss nothing.">
-              <span aria-hidden="true">Plan every<br /><RotatingWord /><br />Miss <span className="lp-under">nothing.<svg viewBox="0 0 300 24" preserveAspectRatio="none"><path d="M4 16 C 60 6, 120 6, 170 13 S 260 22, 296 8" /></svg></span></span>
-            </h1>
-            <p className="rise" style={{ '--d': '.12s' }}>
-              Eventora brings enquiries, vendors, budgets and approvals into one calm workspace, so your team can run weddings, launches and festivals without the chaos.
-            </p>
-            <div className="lp-hero-ctas rise" style={{ '--d': '.18s' }}>
-              <button type="button" className="lp-btn dark lg" onClick={onStart}>Start free – it takes a minute</button>
-              <button type="button" className="lp-btn ghost lg" onClick={() => jump('how')}><span className="play" aria-hidden="true">▶</span> Watch demo</button>
-            </div>
-            <div className="lp-proof rise" style={{ '--d': '.24s' }}>
-              <span className="lp-dots" aria-hidden="true"><i className="peach" /><i className="lav" /><i className="mint" /><i className="lav2" /></span>
-              <div><span className="lp-stars" aria-label="5 out of 5">★★★★★</span><small>Loved by planners, caterers and decor teams</small></div>
-            </div>
-          </div>
-
-          <div className="lp-hero-art rise" style={{ '--d': '.16s' }} ref={tilt}>
-            <LiveToast />
-            <figure className="lp-tile t-wed"><Clip name="wedding" /><figcaption>💍 Emma &amp; Ben · 250 guests</figcaption><i className="tape" /></figure>
-            <figure className="lp-tile t-bday"><Clip name="birthday" /><figcaption>🎂 Aarav turns 5</figcaption><i className="tape" /></figure>
-            <figure className="lp-tile t-fest"><Clip name="festival" /><figcaption>🎶 Monsoon Music Fest</figcaption><span className="lp-live-dot">● LIVE</span></figure>
-            <span className="lp-sticker st-1" aria-hidden="true">Sold<br />out! 🎉</span>
-            <span className="lp-sticker st-2" aria-hidden="true">✦</span>
-            <LiveChecklist />
-          </div>
-        </div>
-
-        {/* Reel of real events */}
-        <div className="lp-reel rise" style={{ '--d': '.34s' }} aria-label="Events planned with Eventora">
-          <div className="lp-reel-track">
-            {[0, 1].map((dup) => REEL.map(([img, t]) => (
-              <figure key={`${dup}${img}`} className="lp-reel-card" aria-hidden={dup ? 'true' : undefined}>
-                <img src={media(`${img}.jpg`)} alt={dup ? '' : t} loading="lazy" />
-                <figcaption>{t}</figcaption>
-              </figure>
-            )))}
-          </div>
-        </div>
-      </section>
+      <WallHero onStart={onStart} onDemo={() => jump('how')} />
 
       {/* ---------- Trusted by ---------- */}
       <section className="lp-trust rv">
