@@ -1,90 +1,8 @@
 import { LEFT_COPY } from '../data.js';
-import { Check, Sparkle } from './Icons.jsx';
+import { Sparkle } from './Icons.jsx';
 import { Emoji, EmojiText } from './Emoji.jsx';
+import Clip from './Clip.jsx';
 import './leftcards.css';
-
-function LaunchCard({ pos }) {
-  return (
-    <div className={`illus-card float-a ${pos}`}>
-      <div className="illus-head">
-        <span className="illus-icon"><Emoji e="🚀" size={26} /></span>
-        <div>
-          <div className="illus-title">Product launch</div>
-          <div className="illus-sub">Thu, 14 Mar · 320 guests</div>
-        </div>
-      </div>
-      <div className="illus-row">
-        <div className="avatars">
-          <img className="av av-photo" src="/avatars/launch1.jpg" alt="" />
-          <img className="av av-photo" src="/avatars/launch2.jpg" alt="" />
-          <img className="av av-photo" src="/avatars/launch3.jpg" alt="" />
-        </div>
-        <span className="illus-sub">+12</span>
-      </div>
-      <div className="illus-row small">
-        <span>Run-of-show</span>
-        <strong>80%</strong>
-      </div>
-      <div className="bar">
-        <div className="bar-fill" style={{ width: '80%' }} />
-      </div>
-    </div>
-  );
-}
-
-function FestCard({ pos }) {
-  return (
-    <div className={`illus-card float-b ${pos}`}>
-      <div className="illus-head">
-        <span className="illus-icon"><Emoji e="🎤" size={26} /></span>
-        <div>
-          <div className="illus-title">Summer music fest</div>
-          <div className="illus-sub">3 stages · 48 vendors</div>
-        </div>
-      </div>
-      <div className="pills">
-        <span className="pill pill-green">
-          <span className="dot" />
-          On track
-        </span>
-        <span className="pill pill-purple">Day 2</span>
-      </div>
-    </div>
-  );
-}
-
-function OffsiteCard({ pos }) {
-  const items = [
-    { label: 'Venue booked', done: true },
-    { label: 'Flights for 24', done: true },
-    { label: 'Day-2 agenda', done: false },
-  ];
-  return (
-    <div className={`illus-card float-c ${pos}`}>
-      <div className="illus-head">
-        <span className="illus-icon"><Emoji e="🏝️" size={26} /></span>
-        <div>
-          <div className="illus-title">Team offsite</div>
-          <div className="illus-sub">Goa · 3 days</div>
-        </div>
-      </div>
-      <ul className="mini-checklist">
-        {items.map((it) => (
-          <li key={it.label} className={it.done ? 'done' : ''}>
-            {it.done ? (
-              <span className="mini-box checked">
-                <Check size={11} width={3.5} />
-              </span>
-            ) : (
-              <span className="mini-box" />
-            )}
-            {it.label}
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-}
 
 function Card({ pos, float, emoji, tint, title, sub, children }) {
   return (
@@ -172,17 +90,19 @@ function PaymentCard({ pos }) {
   );
 }
 
-// Two different cards on each screen, so the left side changes as you move through onboarding.
-const CARDS = {
-  auth: [[EnquiryCard, 'pos-a'], [PaymentCard, 'pos-b2']],
-  role: [[LaunchCard, 'pos-a'], [TeamRolesCard, 'pos-b2']],
-  details: [[EnquiryCard, 'pos-c'], [VendorCard, 'pos-d2']],
-  loading: [[ChecklistCard, 'pos-a'], [FestCard, 'pos-d']],
-  ready: [[OffsiteCard, 'pos-c'], [PaymentCard, 'pos-b2']],
+// Each screen pairs a real event clip with one Eventora card, so the panel changes as you move through onboarding.
+const SCENES = {
+  auth: ['wedding', '💍 Emma & Ben · 250 guests', EnquiryCard, 'I do! 💍'],
+  role: ['conference', '🎤 TechNext Summit', TeamRolesCard, 'Day 2 ✦'],
+  details: ['birthday', '🎂 Aarav turns 5', VendorCard, 'Party time!'],
+  loading: ['festival', '🎶 Monsoon Music Fest', ChecklistCard, '● LIVE'],
+  ready: ['toast', '🥂 Reception night', PaymentCard, 'Paid ✓'],
 };
 
 export default function LeftPanel({ screen, role, onHome }) {
   const copy = LEFT_COPY[screen];
+  const scene = SCENES[screen];
+  const CardView = scene[2];
   const title = typeof copy.title === 'function' ? copy.title(role) : copy.title;
 
   return (
@@ -203,11 +123,13 @@ export default function LeftPanel({ screen, role, onHome }) {
         <span className="deco deco-pill-orange" />
         <span className="deco deco-dot-green" />
         <span className="deco deco-pill-blue" />
-        <span className="deco-badge deco-balloon"><Emoji e="🎈" size={31} /></span>
-        <span className="deco-badge deco-calendar"><Emoji e="📅" size={31} /></span>
-        {CARDS[screen].map(([CardView, pos]) => (
-          <CardView key={`${screen}-${pos}`} pos={pos} />
-        ))}
+        <figure className="ob-tile" key={`tile-${screen}`}>
+          <Clip name={scene[0]} />
+          <figcaption>{scene[1]}</figcaption>
+          <i className="tape" />
+        </figure>
+        <span className="ob-sticker" key={`st-${screen}`}>{scene[3]}</span>
+        <CardView key={`card-${screen}`} pos="pos-v" />
       </div>
 
       <p className="left-foot">Takes about a minute. You can change these later in settings.</p>

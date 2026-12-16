@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import Clip, { media, reducedMotion } from './Clip.jsx';
 import { Emoji } from './Emoji.jsx';
 import './landing.css';
 
@@ -178,9 +179,8 @@ const SHOWCASE_CARDS = { checklist: ChecklistCard, team: TeamCard, enquiry: Enqu
 
 
 // ---------- Animated hero bits ----------
-const reducedMotion = () => typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
-const HERO_WORDS = ['wedding.', 'birthday.', 'product launch.', 'music fest.', 'reception.'];
+const HERO_WORDS = [['wedding.', 'wedding'], ['birthday.', 'birthday'], ['music fest.', 'festival'], ['conference.', 'conference'], ['reception.', 'toast']];
 function RotatingWord() {
   const [i, setI] = useState(0);
   useEffect(() => {
@@ -188,20 +188,17 @@ function RotatingWord() {
     const t = setInterval(() => setI((x) => (x + 1) % HERO_WORDS.length), 2400);
     return () => clearInterval(t);
   }, []);
-  return <span className="lp-rot"><span key={i} className="lp-rot-w">{HERO_WORDS[i]}</span></span>;
+  return (
+    <>
+      <span className="lp-cap" aria-hidden="true">
+        {HERO_WORDS.map(([, clip], k) => <img key={clip} src={media(`${clip}.jpg`)} alt="" className={k === i ? 'on' : ''} />)}
+      </span>
+      <span className="lp-rot"><span key={i} className="lp-rot-w">{HERO_WORDS[i][0]}</span></span>
+    </>
+  );
 }
 
-function CountUp({ to, ms = 1400 }) {
-  const [n, setN] = useState(() => (reducedMotion() ? to : 0));
-  useEffect(() => {
-    if (reducedMotion()) return undefined;
-    let raf; const t0 = performance.now();
-    const tick = (t) => { const k = Math.min(1, (t - t0) / ms); setN(Math.round(to * (1 - (1 - k) ** 3))); if (k < 1) raf = requestAnimationFrame(tick); };
-    const start = setTimeout(() => { raf = requestAnimationFrame(tick); }, 700);
-    return () => { clearTimeout(start); cancelAnimationFrame(raf); };
-  }, [to, ms]);
-  return <>₹{n.toLocaleString('en-IN')}</>;
-}
+const REEL = [['wedding', '💍 Weddings'], ['dj', '🎧 DJ nights'], ['birthday', '🎂 Birthdays'], ['conference', '🎤 Conferences'], ['decor', '🌸 Decor & styling'], ['festival', '🎶 Music fests'], ['toast', '🥂 Receptions']];
 
 const LIVE_TASKS = ['Venue booked', 'Catering tasting', 'Stage decor', 'Sound check'];
 function LiveChecklist() {
@@ -322,32 +319,25 @@ export default function Landing({ onStart, onLogin, loggedIn }) {
 
           <div className="lp-hero-art rise" style={{ '--d': '.16s' }} ref={tilt}>
             <LiveToast />
-            <div className="lp-shot">
-              <img src="/landing/dashboard.jpg" alt="Eventora dashboard showing upcoming events, alerts and task assignment" />
-            </div>
-            <div className="lp-float f-sound">
-              <div className="lp-card-head">
-                <span className="lp-ico cream"><Emoji e="🎧" size={26} /></span>
-                <div><b>Sound &amp; lights</b><small>Vendor · Calicut</small></div>
-              </div>
-              <div className="lp-pills"><span className="pl green">✓ Confirmed</span><span className="pl lav">Day 1 &amp; 2</span></div>
-              <div className="lp-row"><small>Advance paid</small><b>₹15,000</b></div>
-            </div>
-            <div className="lp-float f-pay">
-              <div className="lp-card-head">
-                <span className="lp-ico mint"><Emoji e="💵" size={26} /></span>
-                <div><b>Payment received</b><small>Emma &amp; Ben · Advance</small></div>
-              </div>
-              <div className="lp-row big"><strong><CountUp to={120000} /></strong><span className="pl green">✓ Paid</span></div>
-              <small className="lp-muted">via UPI · Today, 10:24 AM</small>
-            </div>
+            <figure className="lp-tile t-wed"><Clip name="wedding" /><figcaption>💍 Emma &amp; Ben · 250 guests</figcaption><i className="tape" /></figure>
+            <figure className="lp-tile t-bday"><Clip name="birthday" /><figcaption>🎂 Aarav turns 5</figcaption><i className="tape" /></figure>
+            <figure className="lp-tile t-fest"><Clip name="festival" /><figcaption>🎶 Monsoon Music Fest</figcaption><span className="lp-live-dot">● LIVE</span></figure>
+            <span className="lp-sticker st-1" aria-hidden="true">Sold<br />out! 🎉</span>
+            <span className="lp-sticker st-2" aria-hidden="true">✦</span>
             <LiveChecklist />
           </div>
         </div>
-        <div className="lp-wrap">
-          <ul className="lp-checks rise" style={{ '--d': '.3s' }}>
-            {['Enquiry checklists', 'Vendor directory', 'Approvals & tasks', 'Payment tracking'].map((t) => <li key={t}>✓ {t}</li>)}
-          </ul>
+
+        {/* Reel of real events */}
+        <div className="lp-reel rise" style={{ '--d': '.34s' }} aria-label="Events planned with Eventora">
+          <div className="lp-reel-track">
+            {[0, 1].map((dup) => REEL.map(([img, t]) => (
+              <figure key={`${dup}${img}`} className="lp-reel-card" aria-hidden={dup ? 'true' : undefined}>
+                <img src={media(`${img}.jpg`)} alt={dup ? '' : t} loading="lazy" />
+                <figcaption>{t}</figcaption>
+              </figure>
+            )))}
+          </div>
         </div>
       </section>
 
