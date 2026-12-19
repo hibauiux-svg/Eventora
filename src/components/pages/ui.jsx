@@ -1,3 +1,4 @@
+import { photoFor } from '../../avatars.js';
 import { useEffect } from 'react';
 import { Emoji } from '../Emoji.jsx';
 
@@ -30,6 +31,7 @@ export function Tabs({ items, value, onChange, small }) {
 
 const TONES = ['blue', 'peach', 'mint', 'lilac', 'lemon', 'rose'];
 export function Avatar({ name, photo, size = 34 }) {
+  photo = photo || photoFor(name);
   const tone = TONES[name.charCodeAt(0) % TONES.length];
   const st = { width: size, height: size, fontSize: Math.round(size * 0.4) };
   return photo ? <img className="av" src={photo} alt="" style={st} /> : <span className={`av av-${tone}`} style={st}>{name[0]}</span>;

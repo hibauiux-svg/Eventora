@@ -1,4 +1,5 @@
 import { useMemo, useRef, useState } from 'react';
+import { photoFor } from '../avatars.js';
 import './dashboard.css';
 import { Emoji, EmojiText } from './Emoji.jsx';
 import { getFit } from '../fit.js';
@@ -26,7 +27,7 @@ const EVENTS = [
 const TEAM = [
   { id: 'fz', ini: 'FZ', name: 'Fazil', area: 'Vendors', load: 0, tone: 'green' },
   { id: 'sm', ini: 'SM', name: 'Sneha M.', area: 'Logistics', load: 2, tone: 'blue' },
-  { id: 'ak', ini: 'AK', name: 'Anjali K.', area: 'Decor', load: 4, tone: 'amber', photo: '/avatars/anjali.jpg' },
+  { id: 'ak', ini: 'AK', name: 'Anjali K.', area: 'Decor', load: 4, tone: 'amber' },
   { id: 'rn', ini: 'RN', name: 'Rohit N.', area: 'Guests', load: 6, tone: 'red' },
 ];
 
@@ -71,7 +72,8 @@ const AlertIc = () => (
 const FILTERS = [['all', 'All'], ['urgent', 'Urgent'], ['ceo', 'CEO'], ['help', 'Help requests']];
 function Av({ p, sm }) {
   const cls = `d-av${sm ? ' sm' : ''} tone-${p.tone}`;
-  return p.photo ? <img className={`${cls} d-av-photo`} src={p.photo} alt="" /> : <span className={cls}>{p.ini}</span>;
+  const photo = p.photo || photoFor(p.name);
+  return photo ? <img className={`${cls} d-av-photo`} src={photo} alt="" /> : <span className={cls}>{p.ini}</span>;
 }
 
 const NAV = [
@@ -210,7 +212,7 @@ export default function Dashboard({ form, role, onLogout, onProfile }) {
           </label>
           <button type="button" className="d-btn primary lg" onClick={() => setNewOpen(true)}><PlusIc />New Event</button>
           <button type="button" className="dash-me" title="Settings" onClick={() => go('settings')}>
-            <img className="dash-photo" src="/avatar.png" alt="" />
+            <img className="dash-photo" src={photoFor(form.name) || '/avatar.png'} alt="" />
             <span><b>{firstName}</b><small>{role.title}</small></span>
           </button>
           <button type="button" className={`dash-bell${notifOpen ? ' on' : ''}`} aria-label={`Notifications${unread ? `, ${unread} unread` : ''}`} aria-expanded={notifOpen} onClick={() => setNotifOpen((o) => !o)}><BellIc />{unread > 0 && <i />}</button>
@@ -282,7 +284,7 @@ export default function Dashboard({ form, role, onLogout, onProfile }) {
                   </div>
                   <div className="att-row">
                     <div className="att-text">
-                      {it.from && <div className="from">{it.from[0] === 'AK' ? <Av p={TEAM.find((m) => m.id === 'ak')} sm /> : <span className={`d-av sm tone-${it.from[2]}`}>{it.from[0]}</span>}{it.from[1]}</div>}
+                      {it.from && <div className="from"><Av p={{ ini: it.from[0], name: it.from[1], tone: it.from[2] }} sm />{it.from[1]}</div>}
                       {it.title && <h3>{it.title}</h3>}
                       {it.body && <p>{it.body}</p>}
                       <small>{it.meta}</small>

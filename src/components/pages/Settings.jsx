@@ -1,3 +1,4 @@
+import { photoFor } from '../../avatars.js';
 import { useState } from 'react';
 import { Emoji } from '../Emoji.jsx';
 import { PageHead, Avatar, Card, Field, Toggle, Tabs, Ico } from './ui.jsx';
@@ -24,7 +25,7 @@ export function SettingsPage({ form, role, onSave, say }) {
           {tab === 'profile' && (
             <>
               <div className="prof">
-                <img className="av" src="/avatar.png" alt="" style={{ width: 72, height: 72 }} />
+                <img className="av" src={photoFor(f.name) || '/avatar.png'} alt="" style={{ width: 72, height: 72 }} />
                 <div><b>{f.name || 'Your name'}</b><small>{role.title}</small></div>
                 <button type="button" className="d-btn" onClick={() => say('Photo upload is coming soon')}>Change photo</button>
               </div>

@@ -40,7 +40,7 @@ export const MEMBERS = [
   { name: 'Rahul Krishnan', email: 'rahul@eventora.app', role: 'Owner / CEO', events: 12, tasks: 2, status: 'Available' },
   { name: 'Fazil', email: 'fazil@eventora.app', role: 'Coordinator', events: 2, tasks: 3, status: 'Free' },
   { name: 'Sneha M.', email: 'sneha@eventora.app', role: 'Coordinator', events: 3, tasks: 6, status: 'Busy' },
-  { name: 'Anjali K.', email: 'anjali@eventora.app', role: 'Coordinator', events: 2, tasks: 4, status: 'Free', photo: '/avatars/anjali.jpg' },
+  { name: 'Anjali K.', email: 'anjali@eventora.app', role: 'Coordinator', events: 2, tasks: 4, status: 'Free' },
   { name: 'Rohit N.', email: 'rohit@eventora.app', role: 'Coordinator', events: 4, tasks: 9, status: 'Overloaded' },
   { name: 'Meera', email: 'meera@eventora.app', role: 'Event manager', events: 2, tasks: 4, status: 'Free' },
   { name: 'Arjun', email: 'arjun@eventora.app', role: 'Team member', events: 0, tasks: 0, status: 'Invite pending' },
