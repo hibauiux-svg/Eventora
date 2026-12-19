@@ -125,7 +125,7 @@ export function VendorsPage({ vendors, setVendors, events, initialCat, say }) {
         </Modal>
       )}
       {adding && (
-        <Modal title="Add a vendor" onClose={() => setAdding(false)}
+        <Modal size="md" title="Add a vendor" onClose={() => setAdding(false)}
           footer={<><button type="button" className="d-btn" onClick={() => setAdding(false)}>Cancel</button><button type="button" className="d-btn primary" disabled={!nv.name.trim()} onClick={addVendor}>Add vendor</button></>}>
           <Field label="Vendor name"><input autoFocus value={nv.name} onChange={(e) => setNv({ ...nv, name: e.target.value })} /></Field>
           <div className="fld-row">

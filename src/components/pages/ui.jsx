@@ -58,7 +58,8 @@ export function Card({ title, sub, link, onLink, className = '', children, head 
   );
 }
 
-export function Modal({ title, sub, onClose, children, footer, wide }) {
+// size: sm 480 · md 520 · lg 560 (Figma final). spread: footer buttons at both ends.
+export function Modal({ title, sub, onClose, children, footer, size = 'sm', spread }) {
   useEffect(() => {
     const k = (e) => e.key === 'Escape' && onClose();
     window.addEventListener('keydown', k);
@@ -66,7 +67,7 @@ export function Modal({ title, sub, onClose, children, footer, wide }) {
   }, [onClose]);
   return (
     <div className="modal-bg" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
-      <div className={`modal${wide ? ' wide' : ''}`} role="dialog" aria-modal="true" aria-label={title}>
+      <div className={`modal modal-${size}${spread ? ' spread' : ''}`} role="dialog" aria-modal="true" aria-label={title}>
         <div className="modal-head">
           <div><h2>{title}</h2>{sub && <small>{sub}</small>}</div>
           <button type="button" className="x" aria-label="Close" onClick={onClose}>✕</button>

@@ -196,7 +196,7 @@ export function NewEventModal({ onClose, onCreate }) {
     });
   };
   return (
-    <Modal title="Create new event" sub="Add the basics now – you can change them later" onClose={onClose} wide
+    <Modal title="Create new event" sub="Add the basics now – you can change them later" onClose={onClose} size="lg" spread
       footer={<><button type="button" className="d-btn" onClick={onClose}>Cancel</button><button type="button" className="d-btn primary" onClick={submit}>Create event</button></>}>
       <Field label="Event name"><input autoFocus placeholder="e.g. Akash & Reena Wedding" value={f.name} onChange={up('name')} /></Field>
       {tried && !f.name.trim() && <span className="err-t">Please give the event a name.</span>}

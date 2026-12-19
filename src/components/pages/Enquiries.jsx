@@ -101,7 +101,7 @@ function AddEnquiry({ onClose, onAdd }) {
     source: f.source, time: 'Just now', status: 'new', unread: false, msg: f.msg.trim() || 'Added manually.',
   });
   return (
-    <Modal title="Add an enquiry" sub="For calls and walk-ins" onClose={onClose}
+    <Modal size="lg" title="Add an enquiry" sub="For calls and walk-ins" onClose={onClose}
       footer={<><button type="button" className="d-btn" onClick={onClose}>Cancel</button><button type="button" className="d-btn primary" disabled={!ok} onClick={add}>Add enquiry</button></>}>
       <div className="fld-row"><Field label="Client name"><input autoFocus value={f.name} onChange={up('name')} /></Field><Field label="Phone"><input value={f.phone} onChange={up('phone')} placeholder="+91" /></Field></div>
       <div className="fld-row">

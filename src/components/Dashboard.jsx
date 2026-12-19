@@ -367,7 +367,7 @@ export default function Dashboard({ form, role, onLogout, onProfile }) {
       {notifOpen && <NotificationsPanel items={notifs} setItems={setNotifs} onClose={() => setNotifOpen(false)} onAction={notifAction} />}
       {newOpen && <NewEventModal onClose={() => setNewOpen(false)} onCreate={createEvent} />}
       {logoutOpen && (
-        <Modal title="Log out of Eventora?" sub="You’ll need to sign in again to see your events." onClose={() => setLogoutOpen(false)}
+        <Modal size="md" spread title="Log out of Eventora?" sub="You’ll need to sign in again to see your events." onClose={() => setLogoutOpen(false)}
           footer={<><button type="button" className="d-btn" autoFocus onClick={() => setLogoutOpen(false)}>Stay logged in</button><button type="button" className="d-btn logout-yes" onClick={() => { setLogoutOpen(false); onLogout(); }}>Log out</button></>}>
           <p className="logout-note">Any changes you made are saved.</p>
         </Modal>
