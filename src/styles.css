@@ -49,7 +49,7 @@ h1, h2, h3, p { margin: 0; }
 html.fit, html.fit body { height: 100%; overflow: hidden; }
 html.fit #root { overflow: hidden; }
 html.fit .shell { height: 100%; min-height: 0; flex-wrap: nowrap; }
-html.fit .main { overflow: hidden; padding-block: 16px; }
+html.fit .main { overflow: hidden; padding-block: 24px; }
 
 .sr-only {
   position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
@@ -59,20 +59,22 @@ html.fit .main { overflow: hidden; padding-block: 16px; }
 /* ---------- Layout ---------- */
 .shell {
   min-height: 100vh;
-  padding: 20px;
+  /* Figma "final": 46px sides, 78px between the form and the panel (at 1440px) */
+  padding: 20px clamp(20px, 3.2vw, 46px);
   display: flex;
   flex-wrap: wrap;
-  gap: 20px;
+  gap: 20px clamp(20px, 5.42vw, 78px);
 }
 
 .left {
   order: 2; /* graphics panel sits on the right */
-  flex: 0 0 clamp(420px, 37.2%, 620px);
+  flex: 0 0 clamp(420px, 38.6%, 620px);
   min-height: 0;
+  margin-block: 11px; /* panel sits 31px from the top and bottom */
   border-radius: 28px;
   background: var(--brand-gradient);
   color: var(--plum);
-  padding: 48px 48px 32px;
+  padding: 48px 48px 10px;
   display: flex;
   flex-direction: column;
   gap: 22px;
@@ -159,7 +161,7 @@ html.fit .main { overflow: hidden; padding-block: 16px; }
   width: 290px;
   background: #fff;
   border-radius: 18px;
-  padding: 18px 20px;
+  padding: 20px;
   box-shadow: 0 14px 34px rgba(11, 11, 18, 0.18);
 }
 .pos-a { left: 0; top: 40px; transform: rotate(-4deg); }
@@ -389,7 +391,7 @@ html.fit .main { overflow: hidden; padding-block: 16px; }
 /* ---------- Small screens ---------- */
 @media (max-width: 720px) {
   .shell { padding: 12px; gap: 12px; }
-  .left { order: 0; flex: 1 1 100%; min-height: 0; padding: 28px 24px; }
+  .left { order: 0; flex: 1 1 100%; min-height: 0; margin-block: 0; padding: 28px 24px; }
   .left-copy { margin-top: 28px; }
   .left h1 { font-size: 26px; }
   .illus, .left-foot { display: none; }

@@ -175,10 +175,10 @@ function PaymentCard({ pos }) {
 // Two different cards on each screen, so the left side changes as you move through onboarding.
 const CARDS = {
   auth: [[EnquiryCard, 'pos-a'], [PaymentCard, 'pos-b2']],
-  role: [[LaunchCard, 'pos-a'], [TeamRolesCard, 'pos-b2']],
-  details: [[EnquiryCard, 'pos-c'], [VendorCard, 'pos-d2']],
-  loading: [[ChecklistCard, 'pos-a'], [FestCard, 'pos-d']],
-  ready: [[OffsiteCard, 'pos-c'], [PaymentCard, 'pos-b2']],
+  role: [[LaunchCard, 'fp-role-a'], [TeamRolesCard, 'fp-role-b']],
+  details: [[EnquiryCard, 'fp-details-a'], [VendorCard, 'fp-details-b']],
+  loading: [[ChecklistCard, 'fp-loading-a'], [FestCard, 'fp-loading-b']],
+  ready: [[OffsiteCard, 'fp-ready-a'], [PaymentCard, 'fp-ready-b']],
 };
 
 export default function LeftPanel({ screen, role, onHome }) {

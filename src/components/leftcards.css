@@ -17,3 +17,13 @@
 .stat-boxes b { font-size: 14px; font-weight: 600; }
 .amount { font-size: 24px; font-weight: 700; }
 .mt-6 { margin-top: 6px; }
+
+/* Card placement from the Figma "final" page (left/top inside the 424px illustration area) */
+.fp-role-a    { left: 6px;   top: 0;     transform: rotate(-4deg); }
+.fp-role-b    { left: 114px; top: 210px; transform: rotate(4deg); }
+.fp-details-a { left: -2px;  top: 10px;  transform: rotate(4deg); }
+.fp-details-b { left: 120px; top: 212px; transform: rotate(-3deg); }
+.fp-loading-a { left: 6px;   top: 0;     transform: rotate(-4deg); }
+.fp-loading-b { left: 124px; top: 192px; transform: rotate(-3deg); }
+.fp-ready-a   { left: -6px;  top: 20px;  transform: rotate(4deg); }
+.fp-ready-b   { left: 115px; top: 210px; transform: rotate(4deg); }

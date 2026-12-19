@@ -209,11 +209,11 @@ export default function Dashboard({ form, role, onLogout, onProfile }) {
             <input placeholder="Search for events, Progress, Assignees……" aria-label="Search" />
           </label>
           <button type="button" className="d-btn primary lg" onClick={() => setNewOpen(true)}><PlusIc />New Event</button>
-          <button type="button" className={`dash-bell${notifOpen ? ' on' : ''}`} aria-label={`Notifications${unread ? `, ${unread} unread` : ''}`} aria-expanded={notifOpen} onClick={() => setNotifOpen((o) => !o)}><BellIc />{unread > 0 && <i />}</button>
           <button type="button" className="dash-me" title="Settings" onClick={() => go('settings')}>
             <img className="dash-photo" src="/avatar.png" alt="" />
             <span><b>{firstName}</b><small>{role.title}</small></span>
           </button>
+          <button type="button" className={`dash-bell${notifOpen ? ' on' : ''}`} aria-label={`Notifications${unread ? `, ${unread} unread` : ''}`} aria-expanded={notifOpen} onClick={() => setNotifOpen((o) => !o)}><BellIc />{unread > 0 && <i />}</button>
           {onLogout && (
             <button type="button" className="dash-bell dash-logout" aria-label="Log out" title="Log out" onClick={() => setLogoutOpen(true)}>
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -239,7 +239,7 @@ export default function Dashboard({ form, role, onLogout, onProfile }) {
           <p>You have 3 pending proposals and 1 new enquiry today</p>
         </section>
 
-        <section className="d-card">
+        <section className="d-card upcoming">
           <div className="d-head"><h2>Upcoming Events</h2><a href="#" className="view-all" onClick={(e) => { e.preventDefault(); go('events'); }}>View all <span aria-hidden="true">▸</span></a></div>
           <div className="ev-grid">
             {EVENTS.map((ev) => (
