@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Emoji } from '../Emoji.jsx';
 import { PageHead, Tabs, Pill, Avatar, Ico, Card, Modal, Field, Search } from './ui.jsx';
 import { ENQ_STATUS, inr, lakh } from '../../appData.js';
 
@@ -10,7 +11,8 @@ export default function EnquiriesPage({ enquiries, setEnquiries, onConvert, say 
   const [q, setQ] = useState('');
   const [sel, setSel] = useState(enquiries[0]?.id);
   const [adding, setAdding] = useState(false);
-  const list = enquiries.filter((e) => (tab === 'all' || e.status === tab) && `${e.name} ${e.type} ${e.phone} ${e.place}`.toLowerCase().includes(q.toLowerCase()));
+  const [source, setSource] = useState('all');
+  const list = enquiries.filter((e) => (tab === 'all' || e.status === tab) && (source === 'all' || e.source === source) && `${e.name} ${e.type} ${e.phone} ${e.place}`.toLowerCase().includes(q.toLowerCase()));
   const cur = enquiries.find((e) => e.id === sel) || list[0];
   const newCount = enquiries.filter((e) => e.status === 'new').length;
   const set = (id, patch) => setEnquiries((l) => l.map((e) => (e.id === id ? { ...e, ...patch } : e)));
@@ -26,7 +28,15 @@ export default function EnquiriesPage({ enquiries, setEnquiries, onConvert, say 
         <button type="button" className="d-btn" onClick={() => say('Import from a spreadsheet is coming soon')}>Import</button>
         <button type="button" className="d-btn primary" onClick={() => setAdding(true)}>+ Add enquiry</button>
       </PageHead>
-      <Tabs value={tab} onChange={setTab} items={ENQ_STATUS.map(([id, l]) => [id, l, id === 'all' ? enquiries.length : enquiries.filter((e) => e.status === id).length])} />
+      <div className="pg-row">
+        <Tabs value={tab} onChange={setTab} items={ENQ_STATUS.map(([id, l]) => [id, l, id === 'all' ? enquiries.length : enquiries.filter((e) => e.status === id).length])} />
+        <label className="sort-by">Source:
+          <select className="ev-select" value={source} onChange={(e) => setSource(e.target.value)}>
+            <option value="all">All</option>
+            {Object.keys(SRC).map((s) => <option key={s} value={s}>{s}</option>)}
+          </select>
+        </label>
+      </div>
       <div className="split">
         <section className="pg-card list-card">
           <Search value={q} onChange={setQ} placeholder="Search by name, event or phone…" />
@@ -36,7 +46,7 @@ export default function EnquiriesPage({ enquiries, setEnquiries, onConvert, say 
                 <Avatar name={e.name} size={38} />
                 <span className="enq-main">
                   <b>{e.name}</b><small>{e.type} · {e.guests} guests</small>
-                  <span className="enq-tags"><Pill kind={SRC[e.source]}>{e.source}</Pill><Pill kind="grey">{e.date}</Pill><Pill kind="info">{lakh(e.budget)}</Pill></span>
+                  <span className="enq-tags"><Pill kind={SRC[e.source]}>{e.source}</Pill><Pill kind="grey"><Emoji e="📅" size={12} />{e.date}</Pill><Pill kind="info">{lakh(e.budget)}</Pill></span>
                 </span>
                 <span className="enq-time">{e.time}</span>
                 {e.unread && <i className="udot" />}

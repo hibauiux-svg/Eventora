@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { PageHead, Tabs, Pill, Avatar, Ico, Card, Modal, Field } from './ui.jsx';
 import { inr } from '../../appData.js';
+import { Emoji } from '../Emoji.jsx';
 
 const WD_PILL = { Processing: 'warn', Completed: 'ok', Failed: 'err' };
 
@@ -8,6 +9,7 @@ export function WithdrawsPage({ balance, setBalance, withdrawals, setWithdrawals
   const [open, setOpen] = useState(false);
   const [amt, setAmt] = useState('');
   const [acct, setAcct] = useState('HDFC ••4821');
+  const [range, setRange] = useState('30');
   const n = Number(amt.replace(/[^\d]/g, ''));
   const processing = withdrawals.filter((w) => w[4] === 'Processing');
   const thisMonth = withdrawals.filter((w) => w[1].includes('Nov') && w[4] === 'Completed');
@@ -19,7 +21,11 @@ export function WithdrawsPage({ balance, setBalance, withdrawals, setWithdrawals
   };
   return (
     <div className="pg">
-      <PageHead title="Withdraws" sub="Move your earnings to your bank account" />
+      <PageHead title="Withdraws" sub="Move your earnings to your bank account">
+        <select className="ev-select btn-select" value={range} onChange={(e) => setRange(e.target.value)} aria-label="Withdraw history period">
+          <option value="30">Withdraw history</option><option value="all">All withdrawals</option>
+        </select>
+      </PageHead>
       <div className="fin-top">
         <div className="balance">
           <small>Available balance</small>
@@ -34,7 +40,7 @@ export function WithdrawsPage({ balance, setBalance, withdrawals, setWithdrawals
         <div className="pg-card mini"><Ico e="✅" tone="green" size={44} /><small>Withdrawn this month</small><b>{inr(thisMonth.reduce((s, w) => s + w[2], 0))}</b><em>{thisMonth.length} transfers</em></div>
       </div>
       <div className="fin-row">
-        <Card title="Bank account" sub="Payouts go to this account">
+        <Card className="bank-card" title="Bank account" sub="Payouts go to this account">
           <div className="bankcard">
             <div className="pg-row"><b>HDFC Bank</b><Pill kind="info">Primary</Pill></div>
             <strong>•••• •••• 4821</strong>
@@ -43,10 +49,11 @@ export function WithdrawsPage({ balance, setBalance, withdrawals, setWithdrawals
           <div style={{ marginTop: 8 }}>
             <div className="kv"><span>IFSC</span><b>HDFC0001234</b></div>
             <div className="kv"><span>Account type</span><b>Current</b></div>
-            <div className="kv" style={{ border: 0 }}><span>Payout time</span><b>Instant · within 2 hrs</b></div>
+            <div className="kv" style={{ border: 0 }}><span>Payout schedule</span><b>Instant · within 2 hrs</b></div>
           </div>
+          <button type="button" className="d-btn full add-acct" onClick={() => say('Adding a bank account is coming soon')}>+ Add another account</button>
         </Card>
-        <Card title="Withdrawal history" sub="Last 30 days">
+        <Card title="Withdrawal history" sub={range === '30' ? 'Last 30 days' : 'All time'} link={range === '30' ? 'View all' : 'Last 30 days'} onLink={() => setRange((r) => (r === '30' ? 'all' : '30'))}>
           <div className="tbl-wrap">
             <table className="tbl">
               <thead><tr><th>Request ID</th><th>Date</th><th>Amount</th><th>To</th><th>Status</th></tr></thead>
@@ -102,7 +109,7 @@ export function PaymentsPage({ payments, setPayments, setBalance, say }) {
               <div className="pay-bot">
                 <Pill kind={p.method === 'UPI' ? 'violet' : 'info'}>{p.method}</Pill>
                 <span className="ref">{p.ref}</span>
-                <span className="when">· {p.when}</span>
+                <span className="when"><Emoji e="🧾" size={12} /> Receipt · {p.when}</span>
                 {p.status === 'pending' ? (
                   <span className="btns">
                     <button type="button" className="d-btn danger" onClick={(e) => { e.stopPropagation(); decide(p, 'rejected'); }}>Reject</button>
@@ -114,7 +121,7 @@ export function PaymentsPage({ payments, setPayments, setBalance, say }) {
           ))}
         </div>
         {cur && (
-          <Card title="Receipt preview" sub={`${cur.who} · ${cur.method}`}>
+          <Card className="receipt-card" title="Receipt preview" sub={`${cur.who} · ${cur.method}`}>
             <div className="receipt">
               <div className="receipt-in">
                 <Ico e="✅" tone="green" size={46} />

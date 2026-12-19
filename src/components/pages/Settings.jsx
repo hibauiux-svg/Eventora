@@ -32,7 +32,7 @@ export function SettingsPage({ form, role, onSave, say }) {
                 <Field label="Full name"><input value={f.name} onChange={up('name')} /></Field>
                 <Field label="Email"><input type="email" value={f.email} onChange={up('email')} /></Field>
                 <Field label="Phone (WhatsApp)"><input value={f.phone} onChange={up('phone')} /></Field>
-                <Field label="Role"><input value={role.title} disabled /></Field>
+                <Field label="Role"><span className="locked"><input value={role.title} disabled /><Emoji e="🔒" size={13} /></span></Field>
                 <Field label="Language"><select value={f.lang} onChange={up('lang')}><option>English</option><option>മലയാളം</option><option>हिन्दी</option></select></Field>
                 <Field label="Time zone"><select value={f.tz} onChange={up('tz')}><option>India (GMT+5:30)</option><option>UAE (GMT+4)</option><option>UK (GMT+0)</option></select></Field>
               </div>

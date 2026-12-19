@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Emoji } from '../Emoji.jsx';
 import { PageHead, Tabs, Pill, Avatar, Ico, Bar, Card, Modal, Field, Search } from './ui.jsx';
-import { VENDOR_CATS, REVENUE, EVENT_MIX } from '../../appData.js';
+import { VENDOR_CATS, REVENUE, EVENT_MIX, lakh } from '../../appData.js';
 
 /* ---------------- Team ---------------- */
 const ROLE_PILL = { 'Owner / CEO': 'dark', 'Event manager': 'violet', Coordinator: 'info', 'Team member': 'grey' };
@@ -24,15 +24,15 @@ export function TeamPage({ members, setMembers, say }) {
         <button type="button" className="d-btn" onClick={() => say('Role settings are coming soon')}>Manage roles</button>
         <button type="button" className="d-btn primary" onClick={() => setInv(true)}>+ Invite member</button>
       </PageHead>
-      <div className="grid-4">
+      <div className="grid-4 team-stats">
         {[['👥', 'blue', 'Total members', members.length], ['🎯', 'peach', 'Event managers', n((m) => m.role === 'Event manager')], ['🧩', 'purple', 'Coordinators', n((m) => m.role === 'Coordinator')], ['🟢', 'green', 'Free today', n((m) => m.status === 'Free' || m.status === 'Available')]].map(([e, t, l, v]) => (
           <div key={l} className="stat"><Ico e={e} tone={t} size={48} /><span><small>{l}</small><b>{v}</b></span></div>
         ))}
       </div>
-      <Card title="Members" sub="Workload counts open tasks across all events" head={<div style={{ width: 280 }}><Search value={q} onChange={setQ} placeholder="Search members…" /></div>}>
+      <Card title="Members" sub="Manage roles, workload and access" head={<div style={{ width: 280 }}><Search value={q} onChange={setQ} placeholder="Search members…" /></div>}>
         <div className="tbl-wrap">
           <table className="tbl">
-            <thead><tr><th>Member</th><th>Role</th><th>Active events</th><th>Workload</th><th>Status</th></tr></thead>
+            <thead><tr><th>Member</th><th>Role</th><th>Active events</th><th>Workload</th><th>Status</th><th><span className="sr-only">Actions</span></th></tr></thead>
             <tbody>
               {list.map((m) => {
                 const pct = Math.min(100, m.tasks * 10);
@@ -43,10 +43,11 @@ export function TeamPage({ members, setMembers, say }) {
                     <td className="strong">{m.events}</td>
                     <td><span className="prog" style={{ minWidth: 200 }}><Bar pct={pct} tone={pct > 80 ? 'red' : pct > 60 ? 'amber' : ''} /><b style={{ width: 60 }}>{m.tasks} tasks</b></span></td>
                     <td><Pill kind={STATUS_PILL[m.status]}>{m.status}</Pill></td>
+                    <td className="row-more"><button type="button" className="more-btn" aria-label={`More options for ${m.name}`} title="More options" onClick={() => say(`Role and access options for ${m.name} are coming soon`)}>•••</button></td>
                   </tr>
                 );
               })}
-              {list.length === 0 && <tr><td colSpan={5} className="empty-row">No one matches “{q}”.</td></tr>}
+              {list.length === 0 && <tr><td colSpan={6} className="empty-row">No one matches “{q}”.</td></tr>}
             </tbody>
           </table>
         </div>
@@ -65,12 +66,11 @@ export function TeamPage({ members, setMembers, say }) {
 /* ---------------- Vendors ---------------- */
 export function VendorsPage({ vendors, setVendors, events, initialCat, say }) {
   const [cat, setCat] = useState(initialCat || 'all');
-  const [q, setQ] = useState('');
   const [addTo, setAddTo] = useState(null);
   const [evId, setEvId] = useState(events[0]?.id);
   const [adding, setAdding] = useState(false);
   const [nv, setNv] = useState({ name: '', cat: 'catering', city: '', price: '' });
-  const list = vendors.filter((v) => (cat === 'all' || v.cat === cat) && `${v.name} ${v.city}`.toLowerCase().includes(q.toLowerCase()));
+  const list = vendors.filter((v) => (cat === 'all' || v.cat === cat));
   const icon = (c) => VENDOR_CATS.find(([id]) => id === c)[1];
   const label = (c) => VENDOR_CATS.find(([id]) => id === c)[2];
   const toggle = (id) => setVendors((l) => l.map((v) => (v.id === id ? { ...v, saved: !v.saved } : v)));
@@ -85,8 +85,8 @@ export function VendorsPage({ vendors, setVendors, events, initialCat, say }) {
   };
   return (
     <div className="pg">
-      <PageHead title="Vendors" sub={`${vendors.length} vendors · ${VENDOR_CATS.length} categories · ${vendors.filter((v) => v.saved).length} saved`}>
-        <div style={{ width: 240 }}><Search value={q} onChange={setQ} placeholder="Search vendors…" /></div>
+      <PageHead title="Vendors" sub={`${vendors.length} vendors · ${VENDOR_CATS.length} categories`}>
+        <button type="button" className="d-btn" onClick={() => say('Import from a spreadsheet is coming soon')}>Import</button>
         <button type="button" className="d-btn primary" onClick={() => setAdding(true)}>+ Add vendor</button>
       </PageHead>
       <Tabs small value={cat} onChange={setCat} items={[['all', 'All', vendors.length], ...VENDOR_CATS.map(([id, e, l]) => [id, l, vendors.filter((v) => v.cat === id).length, e])]} />
@@ -97,19 +97,19 @@ export function VendorsPage({ vendors, setVendors, events, initialCat, say }) {
           return (
             <article key={v.id} className={`vcard${bad ? ' bad' : ''}`}>
               <div className="vcard-cover" />
-              <button type="button" className={`heart${v.saved ? ' on' : ''}`} aria-label={v.saved ? 'Remove from saved' : 'Save vendor'} onClick={() => toggle(v.id)}>{v.saved ? '♥' : '♡'}</button>
+              <button type="button" className={`heart${v.saved ? ' on' : ''}`} aria-label={v.saved ? 'Remove from saved' : 'Save vendor'} onClick={() => toggle(v.id)}>{v.saved ? <Emoji e="❤️" size={18} /> : '♡'}</button>
               <div className="vcard-body">
-                <Ico e={icon(v.cat)} tone="white" size={56} />
+                <Ico e={icon(v.cat)} tone="white" size={58} />
                 <div className="vname">
                   <span><b>{v.name}</b><small>{label(v.cat)} · {v.city}</small></span>
-                  {v.reviews > 0 && <span className={`rate${v.rating < 4 ? ' low' : ''}`}>★ {v.rating}<small><br />({v.reviews})</small></span>}
+                  {v.reviews > 0 && <span className={`rate${v.rating < 4 ? ' low' : ''}`}>★ {v.rating}<small>({v.reviews})</small></span>}
                 </div>
                 <span><Pill kind={v.avail[1]}>{v.avail[0]}</Pill></span>
                 <div className="vfoot">
                   <span><small>Starts at</small><b>{v.price}</b></span>
                   <span><small>Booked</small><b>{v.booked} events</b></span>
-                  {bad ? <button type="button" className="d-btn sm danger" onClick={() => setCat(v.cat)}>Find similar</button>
-                    : <button type="button" className="d-btn sm primary" onClick={() => setAddTo(v)}>+ Add to event</button>}
+                  {bad ? <button type="button" className="d-btn danger" onClick={() => setCat(v.cat)}>Find similar</button>
+                    : <button type="button" className="d-btn primary" onClick={() => setAddTo(v)}>+ Add to event</button>}
                 </div>
               </div>
             </article>
@@ -140,6 +140,8 @@ export function VendorsPage({ vendors, setVendors, events, initialCat, say }) {
 }
 
 /* ---------------- Reports ---------------- */
+const VENDOR_REVENUE = { v1: 620000, v2: 390000, v3: 270000 };
+
 export function ReportsPage({ vendors, say }) {
   const [range, setRange] = useState('month');
   const max = 10;
@@ -152,16 +154,16 @@ export function ReportsPage({ vendors, say }) {
   return (
     <div className="pg">
       <PageHead title="Reports & Analytics" sub={range === 'month' ? 'Performance for Nov 2026' : 'Performance for 2026 so far'}>
-        <select className="ev-select" value={range} onChange={(e) => setRange(e.target.value)} aria-label="Period"><option value="month">This month</option><option value="year">This year</option></select>
+        <select className="ev-select btn-select" value={range} onChange={(e) => setRange(e.target.value)} aria-label="Period"><option value="month">This month</option><option value="year">This year</option></select>
         <button type="button" className="d-btn primary" onClick={() => say('Report downloaded as PDF')}>Download report</button>
       </PageHead>
-      <div className="grid-4">
+      <div className="grid-4 team-stats">
         {kpis.map(([e, l, v, d, k]) => (
-          <div key={l} className="kpi"><div className="kpi-top"><Ico e={e} size={36} />{l}</div><div className="kpi-bot"><b>{v}</b><Pill kind={k}>{d}</Pill></div></div>
+          <div key={l} className="kpi"><div className="kpi-top"><Ico e={e} size={40} />{l}</div><div className="kpi-bot"><b>{v}</b><Pill kind={k}>{d}</Pill></div></div>
         ))}
       </div>
       <div className="rep">
-        <Card className="chart-card" title="Revenue by month" sub="Jan – Nov 2026 · in ₹ lakh. Hover a bar for details.">
+        <Card className="chart-card" title="Revenue by month" sub="Jan – Nov 2026 · in ₹ lakh" link="View details" onLink={() => say('Monthly breakdown is coming soon')}>
           <div className="chart">
             <div className="chart-plot">
               {[0, 2, 4, 6, 8, 10].map((v) => <div key={v} className="tick" style={{ bottom: `${(v / max) * 100}%` }}><span>{v}</span></div>)}
@@ -184,7 +186,7 @@ export function ReportsPage({ vendors, say }) {
           </Card>
           <Card title="Top vendors" sub="By bookings this year">
             {top.map((v) => (
-              <div key={v.id} className="vrow"><Ico e={VENDOR_CATS.find(([id]) => id === v.cat)[1]} size={36} /><span><b>{v.name}</b><small>{v.booked} events</small></span><b>★ {v.rating}</b></div>
+              <div key={v.id} className="vrow"><Ico e={VENDOR_CATS.find(([id]) => id === v.cat)[1]} size={36} /><span><b>{v.name}</b><small>{v.booked} events</small></span><b>{lakh(VENDOR_REVENUE[v.id] || v.booked * 30000)}</b></div>
             ))}
           </Card>
         </div>

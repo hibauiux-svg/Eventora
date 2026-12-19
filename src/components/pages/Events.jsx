@@ -12,10 +12,16 @@ export function eventStatus(ev) {
 const CheckIc = () => (
   <svg viewBox="0 0 12 12" width="11" height="11" aria-hidden="true"><path d="M2.5 6.2l2.3 2.3 4.7-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
 );
+const AlertIc = () => (
+  <svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><circle cx="6" cy="6" r="4.6" fill="none" stroke="currentColor" strokeWidth="1.2" /><path d="M6 3.6v2.8" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" /><circle cx="6" cy="8.3" r=".75" fill="currentColor" /></svg>
+);
+const DEFAULT_CHECKS = [['Venue', 0], ['Catering', 0], ['Decor', 0], ['Guests', 0]];
+const PREVIEW_ROWS = 5;
 
 export function EventsPage({ events, onOpen, say }) {
   const [tab, setTab] = useState('all');
   const [sort, setSort] = useState('date');
+  const [showAll, setShowAll] = useState(false);
   const count = (s) => (s === 'all' ? events.length : events.filter((e) => e.status === s).length);
   const rows = useMemo(() => {
     const l = events.filter((e) => tab === 'all' || e.status === tab);
@@ -32,7 +38,7 @@ export function EventsPage({ events, onOpen, say }) {
       </PageHead>
       <div className="pg-row">
         <Tabs value={tab} onChange={setTab} items={[['all', 'All', count('all')], ['upcoming', 'Upcoming', count('upcoming')], ['progress', 'In progress', count('progress')], ['completed', 'Completed', count('completed')]]} />
-        <label className="muted sm-t">Sort by{' '}
+        <label className="sort-by">Sort by:
           <select className="ev-select" value={sort} onChange={(e) => setSort(e.target.value)}>
             <option value="date">Event date</option><option value="progress">Progress</option>
           </select>
@@ -46,20 +52,25 @@ export function EventsPage({ events, onOpen, say }) {
               <div className="ev-body">
                 <span className="ev-tab"><em>{eventStatus(ev)[0]}</em></span>
                 <h3>{ev.name}</h3>
-                <small>{ev.date} · {ev.time} · {ev.place}</small>
-                <div className="ev-pct" style={{ marginTop: 10 }}>{ev.progress}%</div>
+                <small>{ev.date} · {ev.time} · {ev.place.split(', ').pop()}</small>
+                <div className="ev-checks">
+                  {(ev.checks || DEFAULT_CHECKS).map(([l, ok]) => <span key={l} className={ok ? 'ok' : 'no'}>{ok ? <CheckIc /> : <AlertIc />}{l}</span>)}
+                </div>
+                <div className="ev-pct">{ev.progress}%</div>
                 <div className="ev-bar"><i style={{ width: `${ev.progress}%` }} /></div>
               </div>
             </article>
           ))}
         </div>
       )}
-      <Card title={tab === 'all' ? 'All events' : `${count(tab)} ${tab === 'progress' ? 'in progress' : tab} events`} sub="Click an event to open it">
+      <Card title={tab === 'all' ? 'All events' : `${count(tab)} ${tab === 'progress' ? 'in progress' : tab} events`}
+        sub={rows.length > PREVIEW_ROWS && !showAll ? `Showing ${PREVIEW_ROWS} of ${rows.length}` : `Showing ${rows.length} of ${rows.length}`}
+        link={rows.length > PREVIEW_ROWS ? (showAll ? 'Show less' : 'View all') : undefined} onLink={() => setShowAll((v) => !v)}>
         <div className="tbl-wrap">
           <table className="tbl">
-            <thead><tr><th>Event</th><th>Date</th><th>Type</th><th>Owner</th><th>Progress</th><th>Status</th></tr></thead>
+            <thead><tr><th>Event</th><th>Date</th><th>Type</th><th>Owner</th><th>Progress</th><th>Status</th><th><span className="sr-only">Actions</span></th></tr></thead>
             <tbody>
-              {rows.map((ev) => {
+              {(showAll ? rows : rows.slice(0, PREVIEW_ROWS)).map((ev) => {
                 const [st, k] = eventStatus(ev);
                 return (
                   <tr key={ev.id} className="click" onClick={() => onOpen(ev.id)}>
@@ -69,10 +80,11 @@ export function EventsPage({ events, onOpen, say }) {
                     <td><span className="cell"><Avatar name={ev.owner} size={28} />{ev.owner}</span></td>
                     <td><span className="prog"><Bar pct={ev.progress} tone={ev.progress === 100 ? 'green' : ''} /><b>{ev.progress}%</b></span></td>
                     <td><Pill kind={k}>{st}</Pill></td>
+                    <td className="row-more"><button type="button" className="more-btn" aria-label={`Open ${ev.name}`} title="Open event" onClick={(e) => { e.stopPropagation(); onOpen(ev.id); }}>•••</button></td>
                   </tr>
                 );
               })}
-              {rows.length === 0 && <tr><td colSpan={6} className="empty-row">No events here yet.</td></tr>}
+              {rows.length === 0 && <tr><td colSpan={7} className="empty-row">No events here yet.</td></tr>}
             </tbody>
           </table>
         </div>
@@ -84,6 +96,7 @@ export function EventsPage({ events, onOpen, say }) {
 export function EventDetailsPage({ ev, back, go, say }) {
   const [tasks, setTasks] = useState(() => (CHECKLISTS[ev.id] || DEFAULT_CHECKLIST).map(([name, who, done, due], i) => ({ id: i, name, who, done, due })));
   const [adding, setAdding] = useState('');
+  const [addOpen, setAddOpen] = useState(false);
   const [payOpen, setPayOpen] = useState(false);
   const [amount, setAmount] = useState('');
   const vendors = EVENT_VENDORS[ev.id] || [['🍽️', 'Catering', 'Malabar Kitchens', 'Pending', 'warn'], ['🌸', 'Decor', 'Petal & Pine', 'Pending', 'warn'], ['📸', 'Photography', 'Frame Story', 'Not booked', 'grey']];
@@ -108,7 +121,7 @@ export function EventDetailsPage({ ev, back, go, say }) {
         <button type="button" className="d-btn primary" onClick={() => say('Editing is coming soon')}>Edit event</button>
       </PageHead>
       <div className="ev-banner">
-        {[['📅', 'Date', `${ev.date} · ${ev.time}`], ['📍', 'Venue', ev.place], ['👥', 'Guests', `${ev.guests} guests`], ['🎯', 'Owner', ev.owner]].map(([e, l, v]) => (
+        {[['📅', 'Date', `${ev.date} · ${ev.time}`], ['📍', 'Venue', ev.place], ['👥', 'Guests', `${ev.guests} guests`], ['🎯', 'Owner', `${ev.owner} (Event manager)`]].map(([e, l, v]) => (
           <div key={l}><small><Emoji e={e} size={14} />{l}</small><b>{v}</b></div>
         ))}
         <div>
@@ -117,8 +130,14 @@ export function EventDetailsPage({ ev, back, go, say }) {
           <small>{done} of {tasks.length} tasks done</small>
         </div>
       </div>
-      <div className="cols-3">
-        <Card title="Checklist" sub={`${done} of ${tasks.length} tasks done`}>
+      <div className="cols-3 ev-cols">
+        <Card title="Checklist" sub={`${done} of ${tasks.length} tasks done`} link={addOpen ? 'Close' : '+ Add task'} onLink={() => setAddOpen((o) => !o)}>
+          {addOpen && (
+            <form className="add-row" onSubmit={add} style={{ marginBottom: 6 }}>
+              <input autoFocus placeholder="Add a task…" value={adding} onChange={(e) => setAdding(e.target.value)} />
+              <button type="submit" className="d-btn primary" disabled={!adding.trim()}>Add</button>
+            </form>
+          )}
           {tasks.map((t) => (
             <div key={t.id} className="chk">
               <button type="button" className={`chk-box${t.done ? ' on' : ''}`} aria-label={t.done ? 'Mark not done' : 'Mark done'} onClick={() => toggle(t.id)}>{t.done && <CheckIc />}</button>
@@ -127,10 +146,6 @@ export function EventDetailsPage({ ev, back, go, say }) {
               <Pill kind={t.done ? 'ok' : t.due === 'Today' ? 'err' : 'grey'}>{t.done ? 'Done' : t.due}</Pill>
             </div>
           ))}
-          <form className="add-row" onSubmit={add} style={{ marginTop: 10 }}>
-            <input placeholder="Add a task…" value={adding} onChange={(e) => setAdding(e.target.value)} />
-            <button type="submit" className="d-btn primary" disabled={!adding.trim()}>Add</button>
-          </form>
         </Card>
         <Card title="Vendors" sub={`${vendors.filter((v) => v[4] === 'ok').length} confirmed · ${vendors.filter((v) => v[4] !== 'ok').length} open`} link="View all" onLink={() => go('vendors')}>
           {vendors.map(([e, cat, name, s, kk]) => (
